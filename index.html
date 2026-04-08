@@ -14,17 +14,19 @@
     :root {
       --bg:        #EFEDE6;
       --surface:   #FFFFFF;
-      --accent:    #2563EB;
-      --accent-lt: #DBEAFE;
+      --accent:    #1E3A8A;
+      --accent-2:  #1D4ED8;
+      --accent-lt: #E0E7F5;
       --gold:      #C8A84B;
       --text:      #1A1A2E;
       --muted:     #6B6B7B;
       --border:    rgba(0,0,0,0.08);
-      --footer:    #111118;
+      --footer:    #0F1623;
       --serif:     'Playfair Display', Georgia, serif;
       --sans:      'Inter', system-ui, sans-serif;
-      --r:         12px;
+      --r:         14px;
       --tr:        0.25s ease;
+      --shadow:    0 4px 24px rgba(30,58,138,0.10);
     }
 
     html { scroll-behavior: smooth; }
@@ -61,29 +63,69 @@
       position: fixed; top: 0; left: 0; right: 0;
       z-index: 100;
       background: var(--bg);
-      transition: box-shadow var(--tr);
+      transition: box-shadow var(--tr), border-color var(--tr);
+      border-bottom: 2px solid transparent;
     }
-    nav.scrolled { box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+    nav.scrolled {
+      box-shadow: 0 4px 24px rgba(30,58,138,0.08);
+      border-bottom-color: var(--accent);
+    }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 70px; max-width: 1160px; margin: 0 auto; padding: 0 40px;
+      height: 76px; max-width: 1160px; margin: 0 auto; padding: 0 40px;
     }
     .nav-logo img { height: 72px; width: auto; mix-blend-mode: multiply; }
     .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a { font-size: 13.5px; font-weight: 500; color: var(--muted); transition: color var(--tr); }
-    .nav-links a:hover { color: var(--text); }
-    .btn-nav {
-      background: var(--text); color: #fff;
-      font-size: 13px; font-weight: 500;
-      padding: 10px 22px; border-radius: 50px;
-      transition: background var(--tr), transform var(--tr);
+    .nav-links a {
+      font-size: 13.5px; font-weight: 500; color: var(--muted);
+      transition: color var(--tr);
+      position: relative; padding-bottom: 2px;
     }
-    .btn-nav:hover { background: var(--accent); transform: translateY(-1px); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--tr);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .btn-nav {
+      background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 600;
+      padding: 10px 24px; border-radius: 50px;
+      transition: background var(--tr), transform var(--tr), box-shadow var(--tr);
+      letter-spacing: 0.2px;
+    }
+    .btn-nav:hover {
+      background: var(--text); transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(30,58,138,0.3);
+    }
+
+    /* ── Scroll fade-in ──────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* ── Hero ─────────────────────────────────────────── */
     .hero {
       padding: 140px 0 100px;
       border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    /* subtle dot-grid on hero */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(30,58,138,0.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
     }
     .hero-inner {
       display: grid;
@@ -123,7 +165,7 @@
     }
     .btn-primary:hover {
       background: var(--accent); transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(139,125,216,0.3);
+      box-shadow: 0 8px 24px rgba(30,58,138,0.3);
     }
     /* info card */
     .hero-card {
@@ -157,6 +199,8 @@
       font-size: clamp(28px, 3vw, 40px);
       font-weight: 700; line-height: 1.2;
       margin-bottom: 16px; letter-spacing: -0.3px;
+      padding-left: 16px;
+      border-left: 4px solid var(--accent);
     }
     .about p {
       font-size: 14.5px; line-height: 1.85; color: var(--muted);
@@ -176,7 +220,7 @@
       padding: 7px 16px; border-radius: 50px;
       transition: border-color var(--tr), box-shadow var(--tr);
     }
-    .chip:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(37,99,235,0.15); }
+    .chip:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(30,58,138,0.15); }
 
     /* about photo */
     .about-photo {
@@ -216,15 +260,16 @@
       opacity: 0.72;
     }
     .photo-card:nth-child(1)::after { background: #93C5FD; }
-    .photo-card:nth-child(2)::after { background: #60A5FA; }
-    .photo-card:nth-child(3)::after { background: #3B82F6; }
-    .photo-card:nth-child(4)::after { background: #93C5FD; }
+    .photo-card:nth-child(2)::after { background: #1D4ED8; }
+    .photo-card:nth-child(3)::after { background: #1E3A8A; }
+    .photo-card:nth-child(4)::after { background: #2563EB; }
     .photo-card:nth-child(5)::after { background: #BFDBFE; }
 
     /* ── Stats Strip ─────────────────────────────────── */
     .stats-strip {
       padding: 0;
       background: var(--surface);
+      border-top: 3px solid var(--accent);
       border-bottom: 1px solid var(--border);
     }
     .stats-inner {
@@ -236,12 +281,14 @@
       padding: 28px 24px;
       border-right: 1px solid var(--border);
       text-align: center;
+      transition: background var(--tr);
     }
+    .stat-box:hover { background: var(--accent-lt); }
     .stat-box-num {
       font-family: var(--serif);
-      font-size: 26px; font-weight: 800;
+      font-size: 28px; font-weight: 800;
       letter-spacing: -1px; color: var(--accent);
-      line-height: 1; margin-bottom: 5px;
+      line-height: 1; margin-bottom: 6px;
     }
     .stat-box-label {
       font-size: 10px; font-weight: 600;
@@ -279,11 +326,115 @@
     .person-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
     .person-role { font-size: 11px; color: var(--muted); }
 
+    /* ── What We Do ─────────────────────────────────── */
+    .whatwedo {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .wwd-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .wwd-card {
+      background: var(--surface);
+      border-radius: var(--r);
+      padding: 36px 28px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      transition: box-shadow var(--tr), transform var(--tr);
+      position: relative;
+    }
+    .wwd-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .wwd-num {
+      font-family: var(--mono, monospace);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 2px; color: var(--accent);
+      opacity: 0.5; margin-bottom: 16px;
+    }
+    .wwd-icon {
+      width: 48px; height: 48px;
+      background: var(--accent-lt);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .wwd-icon svg { width: 22px; height: 22px; }
+    .wwd-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.2px; }
+    .wwd-card p { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 20px; }
+    .wwd-tag {
+      font-size: 11px; color: var(--accent);
+      font-weight: 600; font-style: italic;
+    }
+
+    /* ── Approach Pillars ────────────────────────────── */
+    .approach {
+      padding: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .approach-inner {
+      background: var(--accent);
+      border-radius: 0;
+      padding: 56px 40px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .approach-label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .approach-pillars {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex: 1;
+    }
+    .pillar {
+      flex: 1;
+      padding: 0 36px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .pillar:last-child { border-right: none; }
+    .pillar-icon {
+      width: 48px; height: 48px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .pillar-icon svg { width: 22px; height: 22px; }
+    .pillar h3 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .pillar p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.75; }
+    .pillar-divider {
+      font-size: 32px; font-weight: 300;
+      color: rgba(255,255,255,0.3);
+      padding: 0 12px; flex-shrink: 0;
+    }
+
     /* ── Vision & Mission ────────────────────────────── */
     .vision {
       padding: 100px 0;
       background: var(--accent-lt);
-      border-bottom: 1px solid rgba(139,125,216,0.15);
+      border-bottom: 1px solid rgba(30,58,138,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .vision::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 24px,
+        rgba(30,58,138,0.04) 24px,
+        rgba(30,58,138,0.04) 25px
+      );
+      pointer-events: none;
     }
     .vision h2 {
       font-family: var(--serif);
@@ -323,9 +474,23 @@
       background: var(--surface); border-radius: var(--r);
       padding: 28px 28px;
       border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
       transition: box-shadow var(--tr), transform var(--tr);
     }
-    .industry-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.07); transform: translateY(-2px); }
+    .industry-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .industry-card:nth-child(1) { border-left-color: #1E3A8A; }
+    .industry-card:nth-child(2) { border-left-color: #1D4ED8; }
+    .industry-card:nth-child(3) { border-left-color: #2563EB; }
+    .industry-card:nth-child(4) { border-left-color: #3B82F6; }
+    .industry-card:nth-child(5) { border-left-color: #1E3A8A; }
+    .industry-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      background: var(--accent-lt); color: var(--accent);
+      padding: 3px 10px; border-radius: 20px;
+      margin-left: auto; white-space: nowrap;
+    }
     .industry-head {
       display: flex; align-items: center; gap: 12px;
       margin-bottom: 18px;
@@ -424,19 +589,23 @@
     }
     .std-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
     .std-icon {
-      width: 56px; height: 56px;
+      width: 64px; height: 64px;
       background: var(--accent-lt); border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 18px;
+      margin: 0 auto 20px;
+      transition: background var(--tr), transform var(--tr);
     }
-    .std-icon svg { width: 24px; height: 24px; }
+    .std-card:hover .std-icon { background: var(--accent); transform: scale(1.08); }
+    .std-card:hover .std-icon svg { stroke: #fff; }
+    .std-icon svg { width: 28px; height: 28px; transition: stroke var(--tr); }
     .std-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
     .std-card p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
     .std-card small { font-size: 11px; color: var(--muted); display: block; margin-top: 4px; font-style: italic; }
     .std-banner {
       margin-top: 28px;
-      background: var(--text); color: #fff;
-      border-radius: var(--r); padding: 18px 28px;
+      background: linear-gradient(135deg, var(--accent), #0F2460);
+      color: #fff;
+      border-radius: var(--r); padding: 20px 28px;
       text-align: center;
       font-size: 14px; font-weight: 600; letter-spacing: 0.5px;
     }
@@ -445,14 +614,45 @@
     footer {
       background: var(--footer); color: rgba(255,255,255,0.75);
       padding: 72px 0 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    footer::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
+    }
+    footer::after {
+      content: 'BI';
+      position: absolute;
+      bottom: -20px; right: -10px;
+      font-family: var(--serif);
+      font-size: 220px; font-weight: 800;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -8px;
+      user-select: none;
     }
     .footer-top {
       display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
       gap: 48px; margin-bottom: 52px;
       padding-bottom: 52px; border-bottom: 1px solid rgba(255,255,255,0.07);
     }
-    .footer-brand img { height: 32px; width: auto; margin-bottom: 16px; opacity: 0.85; }
-    .footer-brand p { font-size: 12.5px; color: rgba(255,255,255,0.35); line-height: 1.7; max-width: 220px; }
+    footer .container { position: relative; z-index: 1; }
+    .footer-brand img { height: 64px; width: auto; margin-bottom: 14px; opacity: 1; }
+    .footer-brand-name {
+      font-family: var(--serif);
+      font-size: 17px; font-weight: 700;
+      color: #fff; margin-bottom: 4px;
+      letter-spacing: -0.3px; line-height: 1.3;
+    }
+    .footer-brand-th {
+      font-size: 12px; color: rgba(255,255,255,0.5);
+      margin-bottom: 12px; font-style: italic;
+    }
+    .footer-brand p { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 240px; }
     .footer-brand address {
       font-size: 12px; font-style: normal;
       color: rgba(255,255,255,0.3); line-height: 1.8; margin-top: 16px;
@@ -476,6 +676,13 @@
     @media (max-width: 960px) {
       .hero-inner { grid-template-columns: 1fr; }
       .vm-grid, .portfolio-grid, .team-grid { grid-template-columns: 1fr; }
+      .wwd-grid { grid-template-columns: 1fr; }
+      .approach-pillars { flex-direction: column; align-items: flex-start; gap: 28px; }
+      .pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 0 0 28px 0; width: 100%; }
+      .pillar:last-child { border-bottom: none; padding-bottom: 0; }
+      .pillar-divider { display: none; }
+      .approach-label { writing-mode: horizontal-tb; transform: none; }
+      .approach-inner { flex-direction: column; align-items: flex-start; }
       .std-grid { grid-template-columns: 1fr 1fr; }
       .footer-top { grid-template-columns: 1fr 1fr; }
       .founder-card { grid-template-columns: 1fr; }
@@ -518,7 +725,7 @@
             BI Asset Management Co., Ltd. is a Thai investment holding company focused on strategic investment, SME turnaround, and AI-driven business transformation.
           </p>
           <p class="hero-th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</p>
-          <a href="#about" class="btn-primary">Learn More</a>
+          <a href="#about" class="btn-primary">Learn More &nbsp;↓</a>
         </div>
         <div class="hero-photos">
           <div class="photo-card"><img src="https://i.pravatar.cc/300?img=12" alt="" loading="lazy"/></div>
@@ -546,7 +753,7 @@
   </div>
 
   <!-- ── About ─────────────────────────────────────────── -->
-  <section class="about" id="about">
+  <section class="about fade-up" id="about">
     <div class="container">
       <div class="with-label">
         <span class="label">About Us</span>
@@ -576,8 +783,96 @@
     </div>
   </section>
 
+  <!-- ── What We Do ───────────────────────────────────── -->
+  <section class="whatwedo fade-up">
+    <div class="container">
+      <div class="with-label">
+        <span class="label">What We Do</span>
+        <div>
+          <h2 style="font-family:var(--serif); font-size:clamp(28px,3vw,40px); font-weight:700; margin-bottom:10px; letter-spacing:-0.3px;">How We Create Value</h2>
+          <p style="font-size:14.5px; color:var(--muted); margin-bottom:40px; max-width:560px; line-height:1.8;">We don't just invest — we roll up our sleeves. BI Asset Management integrates capital, hands-on operations, and cutting-edge technology to turn underperforming businesses into scalable, data-driven enterprises.</p>
+          <div class="wwd-grid">
+            <div class="wwd-card">
+              <div class="wwd-num">01</div>
+              <div class="wwd-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                </svg>
+              </div>
+              <h3>SME Turnaround</h3>
+              <p>We identify struggling small and medium-sized businesses with strong fundamentals and transform them through strategic restructuring, financial optimisation, and operational improvement — restoring profitability and long-term growth.</p>
+              <div class="wwd-tag">การพลิกฟื้นธุรกิจ</div>
+            </div>
+            <div class="wwd-card">
+              <div class="wwd-num">02</div>
+              <div class="wwd-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <h3>AI &amp; Digital Transformation</h3>
+              <p>We accelerate growth by embedding AI, ERP systems, automation, and data analytics into our portfolio companies — replacing manual processes with intelligent, scalable systems that drive real competitive advantage.</p>
+              <div class="wwd-tag">การทรานส์ฟอร์มด้วย AI</div>
+            </div>
+            <div class="wwd-card">
+              <div class="wwd-num">03</div>
+              <div class="wwd-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h3>Multi-Industry Management</h3>
+              <p>We actively manage a diversified group of 20+ companies across Technology, Agriculture, Hospitality, Bio-Tech, and Retail — sharing best practices, talent, and infrastructure to create synergies across the entire portfolio.</p>
+              <div class="wwd-tag">การบริหารธุรกิจหลายอุตสาหกรรม</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Our Approach (3 Pillars) ──────────────────────── -->
+  <section class="approach fade-up">
+    <div class="container">
+      <div class="approach-inner">
+        <div class="approach-label">Our Strategy</div>
+        <div class="approach-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+            </div>
+            <h3>Capital</h3>
+            <p>Strategic funding and financial structuring to fuel growth at every stage of the business lifecycle.</p>
+          </div>
+          <div class="pillar-divider">+</div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+              </svg>
+            </div>
+            <h3>Operations</h3>
+            <p>Hands-on management, restructuring, and process excellence to unlock efficiency and profitability.</p>
+          </div>
+          <div class="pillar-divider">+</div>
+          <div class="pillar">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3>Technology</h3>
+            <p>AI, automation, ERP, and data systems that transform businesses into intelligent, scalable enterprises.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Vision & Mission ──────────────────────────────── -->
-  <section class="vision">
+  <section class="vision fade-up">
     <div class="container">
       <div class="with-label">
         <span class="label">Vision &amp; Mission</span>
@@ -601,7 +896,7 @@
   </section>
 
   <!-- ── Portfolio ─────────────────────────────────────── -->
-  <section class="portfolio" id="portfolio">
+  <section class="portfolio fade-up" id="portfolio">
     <div class="container">
       <div class="with-label">
         <span class="label">Portfolio</span>
@@ -613,14 +908,15 @@
             <div class="industry-card">
               <div class="industry-head">
                 <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
                   </svg>
                 </div>
                 <div>
                   <h3>Technology</h3>
-                  <span>เทคโนโลยี · 7 Companies</span>
+                  <span>เทคโนโลยี</span>
                 </div>
+                <span class="industry-badge">7 Companies</span>
               </div>
               <ul class="company-list">
                 <li><strong>Soft Asset Co., Ltd.</strong> — Software development</li>
@@ -636,14 +932,15 @@
             <div class="industry-card">
               <div class="industry-head">
                 <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
                   </svg>
                 </div>
                 <div>
                   <h3>Hospitality</h3>
-                  <span>โรงแรมและที่พัก · 3 Companies</span>
+                  <span>โรงแรมและที่พัก</span>
                 </div>
+                <span class="industry-badge">3 Companies</span>
               </div>
               <ul class="company-list">
                 <li><strong>M3 &amp; M4 Resident Co., Ltd.</strong> — Residential services</li>
@@ -655,14 +952,15 @@
             <div class="industry-card">
               <div class="industry-head">
                 <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   </svg>
                 </div>
                 <div>
                   <h3>Bio-Tech</h3>
-                  <span>เทคโนโลยีชีวภาพ · 1 Company</span>
+                  <span>เทคโนโลยีชีวภาพ</span>
                 </div>
+                <span class="industry-badge">1 Company</span>
               </div>
               <ul class="company-list">
                 <li><strong>Longevity Groups Co., Ltd.</strong> — Anti-aging health products</li>
@@ -672,14 +970,15 @@
             <div class="industry-card">
               <div class="industry-head">
                 <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z"/><path d="M12 12v10"/><path d="M2 12h20"/>
                   </svg>
                 </div>
                 <div>
                   <h3>Agriculture</h3>
-                  <span>การเกษตร · 2 Companies</span>
+                  <span>การเกษตร</span>
                 </div>
+                <span class="industry-badge">2 Companies</span>
               </div>
               <ul class="company-list">
                 <li><strong>Mae Jard Farms Co., Ltd.</strong> — Modern smart farm</li>
@@ -690,14 +989,15 @@
             <div class="industry-card" style="grid-column: 1 / -1;">
               <div class="industry-head">
                 <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
                   </svg>
                 </div>
                 <div>
                   <h3>Retail &amp; Service</h3>
-                  <span>ค้าปลีกและบริการ · 4 Companies</span>
+                  <span>ค้าปลีกและบริการ</span>
                 </div>
+                <span class="industry-badge">4 Companies</span>
               </div>
               <ul class="company-list" style="display:grid; grid-template-columns:1fr 1fr; gap:8px 32px;">
                 <li><strong>Pitichaan Co., Ltd.</strong> — Agricultural processing factory &amp; marketing consultancy</li>
@@ -714,7 +1014,7 @@
   </section>
 
   <!-- ── Standards ──────────────────────────────────────── -->
-  <section class="standards">
+  <section class="standards fade-up">
     <div class="container">
       <div class="with-label">
         <span class="label">Governance</span>
@@ -723,7 +1023,7 @@
           <div class="std-grid">
             <div class="std-card">
               <div class="std-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
               </div>
@@ -733,7 +1033,7 @@
             </div>
             <div class="std-card">
               <div class="std-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
                 </svg>
               </div>
@@ -743,7 +1043,7 @@
             </div>
             <div class="std-card">
               <div class="std-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/>
                 </svg>
               </div>
@@ -764,10 +1064,16 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <img src="Logo BI.png" alt="BI Asset Management" style="filter: brightness(0) invert(1);" />
+          <div class="footer-brand-name">BI Asset Management Company Limited</div>
+          <div class="footer-brand-th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</div>
           <p>Empowering Innovation Through Strategic Investment</p>
-          <p style="margin-top:6px; font-style:italic;">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</p>
-          <p style="margin-top:14px;"><a href="mailto:Admin@biassetgroup.com" style="color:rgba(255,255,255,0.55); transition:color 0.25s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Admin@biassetgroup.com</a></p>
+          <address style="margin-top:16px; font-style:normal; font-size:12px; color:rgba(255,255,255,0.4); line-height:1.85;">
+            The Pride Village Pattanakarn<br/>
+            477/1 Soi Pattanakarn 30, Pattanakarn Road<br/>
+            Suan Luang, Bangkok 10250<br/>
+            <span style="font-style:italic; color:rgba(255,255,255,0.28);">477/1 หมู่บ้าน เดอะไพร์ด พัฒนาการ ซอยพัฒนาการ 30<br/>ถนนพัฒนาการ แขวงสวนหลวง เขตสวนหลวง กรุงเทพฯ 10250</span>
+          </address>
+          <p style="margin-top:12px;"><a href="mailto:Admin@biassetgroup.com" style="color:rgba(255,255,255,0.55); transition:color 0.25s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Admin@biassetgroup.com</a></p>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
@@ -809,10 +1115,22 @@
   </footer>
 
   <script>
+    // Nav scroll effect
     const nav = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 20);
+      nav.classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
+
+    // Scroll fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
