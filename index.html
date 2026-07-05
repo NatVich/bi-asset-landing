@@ -3,1084 +3,822 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BI Asset Management Co., Ltd. — Empowering Innovation Through Strategic Investment</title>
+  <title>BI Asset Management Co., Ltd. — Strategic Investment Holding, Bangkok</title>
+  <meta name="description" content="BI Asset Management Co., Ltd. is a Thai investment holding company focused on strategic investment, SME turnaround, and AI-driven business transformation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    /* ── Reset & Tokens ───────────────────────────────── */
+    /* ── Reset & Tokens ─────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #EFEDE6;
-      --surface:   #FFFFFF;
-      --accent:    #1E3A8A;
-      --accent-2:  #1D4ED8;
-      --accent-lt: #E0E7F5;
-      --gold:      #C8A84B;
-      --text:      #1A1A2E;
-      --muted:     #6B6B7B;
-      --border:    rgba(0,0,0,0.08);
-      --footer:    #0F1623;
-      --serif:     'Playfair Display', Georgia, serif;
-      --sans:      'Inter', system-ui, sans-serif;
-      --r:         14px;
-      --tr:        0.25s ease;
-      --shadow:    0 4px 24px rgba(30,58,138,0.10);
+      --paper:   #EFEDE6;            /* CI cream — matches logo plate */
+      --paper-2: #E7E4DA;            /* slightly deeper cream for alt bands */
+      --ink:     #14202F;            /* near-black navy ink */
+      --navy:    #1E3A8A;            /* CI blue */
+      --navy-deep: #16294F;
+      --muted:   #5A6172;
+      --faint:   #8A8F9C;
+      --line:    rgba(20,32,47,0.16);
+      --hairline: rgba(20,32,47,0.10);
+      --gold:    #A8853B;
+      --white:   #FFFFFF;
+
+      --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+      --sans:  'IBM Plex Sans', 'IBM Plex Sans Thai', system-ui, sans-serif;
+      --mono:  'IBM Plex Mono', ui-monospace, monospace;
+
+      --pad: clamp(24px, 5vw, 48px);
+      --tr: 0.22s ease;
     }
 
     html { scroll-behavior: smooth; }
-    body { font-family: var(--sans); background: var(--bg); color: var(--text); overflow-x: hidden; }
-    img  { display: block; max-width: 100%; }
-    a    { text-decoration: none; color: inherit; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
 
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
 
-    /* left vertical section label */
-    .label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--muted);
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      white-space: nowrap;
-      line-height: 1;
-      flex-shrink: 0;
+    /* Bilingual eyebrow: EN — TH */
+    .eyebrow {
+      display: flex; align-items: baseline; gap: 14px;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+    .eyebrow .th {
+      font-weight: 400; letter-spacing: 0;
+      text-transform: none; color: var(--faint); font-size: 13px;
+    }
+    .eyebrow::before {
+      content: ''; width: 28px; height: 1px;
+      background: var(--navy); align-self: center; flex-shrink: 0;
     }
 
-    /* two-column layout: label + content */
-    .with-label {
-      display: grid;
-      grid-template-columns: 36px 1fr;
-      gap: 48px;
-      align-items: start;
+    h2.section-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.4vw, 42px);
+      font-weight: 500; line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+      max-width: 18em;
     }
 
-    /* ── Navigation ───────────────────────────────────── */
+    .section { padding: clamp(72px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
+
+    /* ── Navigation ─────────────────────────────────────── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: var(--bg);
-      transition: box-shadow var(--tr), border-color var(--tr);
-      border-bottom: 2px solid transparent;
-    }
-    nav.scrolled {
-      box-shadow: 0 4px 24px rgba(30,58,138,0.08);
-      border-bottom-color: var(--accent);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 76px; max-width: 1160px; margin: 0 auto; padding: 0 40px;
-    }
-    .nav-logo img { height: 72px; width: auto; mix-blend-mode: multiply; }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      font-size: 13.5px; font-weight: 500; color: var(--muted);
-      transition: color var(--tr);
-      position: relative; padding-bottom: 2px;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
-      height: 2px; background: var(--accent);
-      transform: scaleX(0); transform-origin: left;
-      transition: transform var(--tr);
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-    .btn-nav {
-      background: var(--accent); color: #fff;
-      font-size: 13px; font-weight: 600;
-      padding: 10px 24px; border-radius: 50px;
-      transition: background var(--tr), transform var(--tr), box-shadow var(--tr);
-      letter-spacing: 0.2px;
-    }
-    .btn-nav:hover {
-      background: var(--text); transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(30,58,138,0.3);
-    }
-
-    /* ── Scroll fade-in ──────────────────────────────── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── Hero ─────────────────────────────────────────── */
-    .hero {
-      padding: 140px 0 100px;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-    }
-    /* subtle dot-grid on hero */
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image: radial-gradient(circle, rgba(30,58,138,0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-    }
-    .hero-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .hero-tag {
-      display: inline-block;
-      font-size: 11px; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase;
-      color: var(--accent); background: var(--accent-lt);
-      padding: 6px 14px; border-radius: 20px;
-      margin-bottom: 24px;
-    }
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(38px, 4.5vw, 56px);
-      font-weight: 800; line-height: 1.1;
-      letter-spacing: -0.5px; margin-bottom: 18px;
-    }
-    .hero h1 em { font-style: italic; color: var(--accent); }
-    .hero-sub {
-      font-size: 15px; line-height: 1.8; color: var(--muted);
-      max-width: 460px; margin-bottom: 10px;
-    }
-    .hero-th {
-      font-size: 13px; color: var(--muted); margin-bottom: 36px;
-      font-style: italic;
-    }
-    .btn-primary {
-      display: inline-block;
-      background: var(--text); color: #fff;
-      font-size: 14px; font-weight: 600;
-      padding: 14px 32px; border-radius: 50px;
-      transition: background var(--tr), transform var(--tr), box-shadow var(--tr);
-    }
-    .btn-primary:hover {
-      background: var(--accent); transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(30,58,138,0.3);
-    }
-    /* info card */
-    .hero-card {
-      background: var(--surface); border-radius: var(--r);
-      padding: 36px 32px;
-      box-shadow: 0 4px 32px rgba(0,0,0,0.06);
-    }
-    .hero-card-title {
-      font-size: 10px; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 20px;
-    }
-    .info-row {
-      display: flex; justify-content: space-between;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 16px;
-    }
-    .info-row:last-child { border-bottom: none; }
-    .info-key { font-size: 11px; color: var(--muted); font-weight: 500; }
-    .info-val { font-size: 13px; font-weight: 600; text-align: right; }
-    .info-big { font-size: 20px; font-weight: 700; color: var(--accent); }
-
-    /* ── About / Strategy ────────────────────────────── */
-    .about {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .about h2 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 700; line-height: 1.2;
-      margin-bottom: 16px; letter-spacing: -0.3px;
-      padding-left: 16px;
-      border-left: 4px solid var(--accent);
-    }
-    .about p {
-      font-size: 14.5px; line-height: 1.85; color: var(--muted);
-      max-width: 560px; margin-bottom: 28px;
-    }
-    .strategy-pill {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--accent-lt);
-      border-radius: 50px; padding: 10px 20px;
-      font-size: 13px; font-weight: 600; color: var(--text);
-    }
-    .strategy-pill span { color: var(--accent); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-    .chip {
-      font-size: 12px; font-weight: 500; color: var(--text);
-      background: var(--surface); border: 1.5px solid var(--border);
-      padding: 7px 16px; border-radius: 50px;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid transparent;
       transition: border-color var(--tr), box-shadow var(--tr);
     }
-    .chip:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(30,58,138,0.15); }
-
-    /* about photo */
-    .about-photo {
-      border-radius: var(--r);
-      overflow: hidden;
-      aspect-ratio: 4/3;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 1px 0 rgba(20,32,47,0.03); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 80px; max-width: 1200px; margin: 0 auto; padding: 0 var(--pad);
     }
-    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    /* ── Hero Photos (staggered) ─────────────────────── */
-    .hero-photos {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      align-items: end;
+    .nav-logo img { height: 60px; width: auto; mix-blend-mode: multiply; }
+    .nav-right { display: flex; align-items: center; gap: 36px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--muted);
+      padding-bottom: 3px; border-bottom: 1px solid transparent;
+      transition: color var(--tr), border-color var(--tr);
     }
-    .photo-card {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 3/4;
-    }
-    .photo-card:nth-child(even) { margin-bottom: 28px; }
-    .photo-card img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%);
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .photo-card:hover img { transform: scale(1.05); }
-    .photo-card::after {
-      content: '';
-      position: absolute; inset: 0;
-      mix-blend-mode: multiply;
-      opacity: 0.72;
-    }
-    .photo-card:nth-child(1)::after { background: #93C5FD; }
-    .photo-card:nth-child(2)::after { background: #1D4ED8; }
-    .photo-card:nth-child(3)::after { background: #1E3A8A; }
-    .photo-card:nth-child(4)::after { background: #2563EB; }
-    .photo-card:nth-child(5)::after { background: #BFDBFE; }
-
-    /* ── Stats Strip ─────────────────────────────────── */
-    .stats-strip {
-      padding: 0;
-      background: var(--surface);
-      border-top: 3px solid var(--accent);
-      border-bottom: 1px solid var(--border);
-    }
-    .stats-inner {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      border-left: 1px solid var(--border);
-    }
-    .stat-box {
-      padding: 28px 24px;
-      border-right: 1px solid var(--border);
-      text-align: center;
+    .nav-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .btn-nav {
+      font-size: 13.5px; font-weight: 600;
+      color: var(--white); background: var(--navy);
+      padding: 11px 22px; border-radius: 2px;
+      letter-spacing: 0.02em;
       transition: background var(--tr);
     }
-    .stat-box:hover { background: var(--accent-lt); }
-    .stat-box-num {
-      font-family: var(--serif);
-      font-size: 28px; font-weight: 800;
-      letter-spacing: -1px; color: var(--accent);
-      line-height: 1; margin-bottom: 6px;
-    }
-    .stat-box-label {
-      font-size: 10px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 1.5px;
-      color: var(--muted);
+    .btn-nav:hover { background: var(--navy-deep); }
+
+    /* ── Scroll reveal ──────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    /* ── People Strip ────────────────────────────────── */
-    .people {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .people h2 {
-      font-family: var(--serif);
-      font-size: clamp(26px, 2.8vw, 36px);
-      font-weight: 700; margin-bottom: 40px;
-    }
-    .people-grid {
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero { padding: 168px 0 0; }
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 24px;
-      text-align: center;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(40px, 6vw, 88px);
+      align-items: start;
+      padding-bottom: clamp(64px, 8vw, 104px);
     }
-    .person-photo {
-      width: 100px; height: 100px;
-      border-radius: 50%;
-      overflow: hidden;
-      margin: 0 auto 14px;
-      position: relative;
-      border: 3px solid var(--accent-lt);
-      transition: border-color var(--tr), transform var(--tr);
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 12px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 28px;
     }
-    .person-photo:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .person-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .person-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
-    .person-role { font-size: 11px; color: var(--muted); }
-
-    /* ── What We Do ─────────────────────────────────── */
-    .whatwedo {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .wwd-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .wwd-card {
-      background: var(--surface);
-      border-radius: var(--r);
-      padding: 36px 28px;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      transition: box-shadow var(--tr), transform var(--tr);
-      position: relative;
-    }
-    .wwd-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
-    .wwd-num {
-      font-family: var(--mono, monospace);
-      font-size: 11px; font-weight: 700;
-      letter-spacing: 2px; color: var(--accent);
-      opacity: 0.5; margin-bottom: 16px;
-    }
-    .wwd-icon {
-      width: 48px; height: 48px;
-      background: var(--accent-lt);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 18px;
-    }
-    .wwd-icon svg { width: 22px; height: 22px; }
-    .wwd-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.2px; }
-    .wwd-card p { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 20px; }
-    .wwd-tag {
-      font-size: 11px; color: var(--accent);
-      font-weight: 600; font-style: italic;
-    }
-
-    /* ── Approach Pillars ────────────────────────────── */
-    .approach {
-      padding: 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .approach-inner {
-      background: var(--accent);
-      border-radius: 0;
-      padding: 56px 40px;
-      display: flex;
-      align-items: center;
-      gap: 48px;
-    }
-    .approach-label {
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 3px; text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      white-space: nowrap; flex-shrink: 0;
-    }
-    .approach-pillars {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      flex: 1;
-    }
-    .pillar {
-      flex: 1;
-      padding: 0 36px;
-      border-right: 1px solid rgba(255,255,255,0.15);
-    }
-    .pillar:last-child { border-right: none; }
-    .pillar-icon {
-      width: 48px; height: 48px;
-      background: rgba(255,255,255,0.15);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px;
-    }
-    .pillar-icon svg { width: 22px; height: 22px; }
-    .pillar h3 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 10px; letter-spacing: -0.3px; }
-    .pillar p { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.75; }
-    .pillar-divider {
-      font-size: 32px; font-weight: 300;
-      color: rgba(255,255,255,0.3);
-      padding: 0 12px; flex-shrink: 0;
-    }
-
-    /* ── Vision & Mission ────────────────────────────── */
-    .vision {
-      padding: 100px 0;
-      background: var(--accent-lt);
-      border-bottom: 1px solid rgba(30,58,138,0.12);
-      position: relative;
-      overflow: hidden;
-    }
-    .vision::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: repeating-linear-gradient(
-        -45deg,
-        transparent,
-        transparent 24px,
-        rgba(30,58,138,0.04) 24px,
-        rgba(30,58,138,0.04) 25px
-      );
-      pointer-events: none;
-    }
-    .vision h2 {
+    .hero-kicker b { color: var(--navy); font-weight: 500; }
+    .hero h1 {
       font-family: var(--serif);
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 700; margin-bottom: 40px;
+      font-size: clamp(40px, 5.4vw, 66px);
+      font-weight: 500; line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: 28px;
     }
-    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .vm-card {
-      background: var(--surface);
-      border-radius: var(--r);
-      padding: 36px 32px;
-      border-left: 3px solid var(--accent);
+    .hero h1 em { font-style: italic; color: var(--navy); }
+    .hero-sub {
+      font-size: 17px; line-height: 1.75; color: var(--muted);
+      max-width: 30em; margin-bottom: 14px;
     }
-    .vm-card h3 {
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 3px; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 14px;
-    }
-    .vm-card p {
-      font-size: 14px; line-height: 1.8; color: var(--muted); margin-bottom: 12px;
-    }
-    .vm-card p.en { font-style: italic; font-size: 13px; }
-
-    /* ── Portfolio ───────────────────────────────────── */
-    .portfolio {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .portfolio h2 {
-      font-family: var(--serif);
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 700; margin-bottom: 8px;
-    }
-    .portfolio-sub { font-size: 14px; color: var(--muted); margin-bottom: 44px; }
-    .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .industry-card {
-      background: var(--surface); border-radius: var(--r);
-      padding: 28px 28px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      transition: box-shadow var(--tr), transform var(--tr);
-    }
-    .industry-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
-    .industry-card:nth-child(1) { border-left-color: #1E3A8A; }
-    .industry-card:nth-child(2) { border-left-color: #1D4ED8; }
-    .industry-card:nth-child(3) { border-left-color: #2563EB; }
-    .industry-card:nth-child(4) { border-left-color: #3B82F6; }
-    .industry-card:nth-child(5) { border-left-color: #1E3A8A; }
-    .industry-badge {
+    .hero-th { font-size: 15px; color: var(--faint); margin-bottom: 40px; }
+    .hero-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .btn-primary {
       display: inline-block;
-      font-size: 10px; font-weight: 700;
-      letter-spacing: 1px; text-transform: uppercase;
-      background: var(--accent-lt); color: var(--accent);
-      padding: 3px 10px; border-radius: 20px;
-      margin-left: auto; white-space: nowrap;
+      background: var(--navy); color: var(--white);
+      font-size: 14.5px; font-weight: 600;
+      padding: 15px 32px; border-radius: 2px;
+      letter-spacing: 0.02em;
+      transition: background var(--tr);
     }
-    .industry-head {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 18px;
+    .btn-primary:hover { background: var(--navy-deep); }
+    .link-quiet {
+      font-size: 14.5px; font-weight: 500; color: var(--ink);
+      border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+      transition: color var(--tr), border-color var(--tr);
     }
-    .industry-icon {
-      width: 40px; height: 40px;
-      background: var(--accent-lt);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .industry-icon svg { width: 20px; height: 20px; }
-    .industry-head h3 { font-size: 15px; font-weight: 600; }
-    .industry-head span { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
-    .company-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .company-list li {
-      font-size: 12.5px; color: var(--muted);
-      padding-left: 14px; position: relative; line-height: 1.5;
-    }
-    .company-list li::before {
-      content: '—';
-      position: absolute; left: 0;
-      color: var(--accent); font-weight: 600;
-    }
-    .company-list strong { color: var(--text); font-weight: 600; }
+    .link-quiet:hover { color: var(--navy); border-color: var(--navy); }
 
-    /* ── Leadership ──────────────────────────────────── */
-    .leadership {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--border);
+    /* Fact sheet — term-sheet style */
+    .factsheet {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      margin-top: 10px;
     }
-    .leadership h2 {
+    .factsheet-head {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between;
+    }
+    .factsheet-head span:last-child { color: var(--gold); }
+    .fact-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 20px; padding: 15px 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-key {
+      font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--faint); flex-shrink: 0;
+    }
+    .fact-val { font-family: var(--mono); font-size: 14px; color: var(--ink); text-align: right; }
+    .fact-val.strong { font-size: 17px; font-weight: 500; color: var(--navy); }
+
+    /* ── Stats band ─────────────────────────────────────── */
+    .stats { border-top: 1px solid var(--ink); }
+    .stats-inner { display: grid; grid-template-columns: repeat(6, 1fr); }
+    .stat {
+      padding: 26px 20px 28px;
+      border-right: 1px solid var(--hairline);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: clamp(20px, 2vw, 26px); font-weight: 500;
+      color: var(--ink); line-height: 1.2; margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    /* ── About ──────────────────────────────────────────── */
+    .about-grid {
+      display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: clamp(40px, 6vw, 96px); align-items: start;
+    }
+    .about p.lede {
       font-family: var(--serif);
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 700; margin-bottom: 44px;
+      font-size: clamp(19px, 2vw, 23px);
+      line-height: 1.6; color: var(--ink);
+      margin-bottom: 24px;
     }
-    /* founder highlight */
-    .founder-card {
-      background: var(--text); color: #fff;
-      border-radius: var(--r); padding: 36px 40px;
-      display: grid; grid-template-columns: 1fr auto;
-      gap: 32px; align-items: center;
-      margin-bottom: 20px;
+    .about p { font-size: 15.5px; line-height: 1.8; color: var(--muted); max-width: 34em; }
+
+    /* Strategy equation */
+    .equation {
+      border: 1px solid var(--line);
+      padding: clamp(28px, 3.4vw, 44px);
+      background: var(--paper);
     }
-    .founder-tag {
-      font-size: 10px; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase;
-      color: var(--accent-lt); margin-bottom: 10px;
+    .equation-label {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 26px;
     }
-    .founder-card h3 {
+    .equation-terms { display: flex; flex-direction: column; gap: 0; }
+    .eq-term {
+      display: flex; align-items: baseline; gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .eq-term:last-of-type { border-bottom: 1px solid var(--ink); }
+    .eq-op {
+      font-family: var(--serif); font-style: italic;
+      font-size: 20px; color: var(--gold);
+      width: 20px; flex-shrink: 0; text-align: center;
+    }
+    .eq-name {
       font-family: var(--serif);
-      font-size: 24px; font-weight: 700;
+      font-size: clamp(21px, 2.2vw, 26px); font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .eq-desc { font-size: 13px; color: var(--faint); margin-left: auto; text-align: right; max-width: 15em; }
+    .eq-result {
+      display: flex; align-items: baseline; gap: 18px;
+      padding: 18px 0 2px;
+    }
+    .eq-result .eq-name { color: var(--navy); }
+
+    /* ── What we do ─────────────────────────────────────── */
+    .wwd-intro { font-size: 15.5px; line-height: 1.8; color: var(--muted); max-width: 38em; margin-bottom: 56px; }
+    .wwd-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .wwd-item {
+      padding: 0 clamp(20px, 2.6vw, 40px);
+      border-left: 1px solid var(--line);
+    }
+    .wwd-item:first-child { padding-left: 0; border-left: none; }
+    .wwd-item:last-child { padding-right: 0; }
+    .wwd-th {
+      font-size: 13.5px; color: var(--navy); font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .wwd-item h3 {
+      font-family: var(--serif);
+      font-size: 21px; font-weight: 500;
+      letter-spacing: -0.01em; margin-bottom: 14px; line-height: 1.25;
+    }
+    .wwd-item p { font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+    /* ── Vision & Mission ───────────────────────────────── */
+    .vision { background: var(--paper-2); }
+    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); margin-top: 44px; }
+    .vm-block { border-top: 2px solid var(--navy); padding-top: 24px; }
+    .vm-block h3 {
+      font-family: var(--mono);
+      font-size: 12px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--navy); margin-bottom: 18px;
+    }
+    .vm-block p.th {
+      font-size: 18px; font-weight: 500; line-height: 1.75;
+      color: var(--ink); margin-bottom: 14px;
+    }
+    .vm-block p.en {
+      font-family: var(--serif); font-style: italic;
+      font-size: 15.5px; line-height: 1.7; color: var(--muted);
+    }
+
+    /* ── Group structure ────────────────────────────────── */
+    .structure-wrap { overflow-x: auto; margin: 48px 0 0; }
+    .structure {
+      min-width: 760px;
+      display: grid;
+      grid-template-columns: 220px 64px 1fr;
+      align-items: stretch;
+    }
+    .structure-root {
+      align-self: center;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 22px 24px;
+    }
+    .structure-root .name {
+      font-family: var(--serif);
+      font-size: 18px; font-weight: 600; line-height: 1.3;
       margin-bottom: 6px;
     }
-    .founder-card .role {
-      font-size: 13px; color: rgba(255,255,255,0.5);
-      font-weight: 500; margin-bottom: 14px;
+    .structure-root .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .structure-lines { position: relative; }
+    .structure-lines svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .structure-branches { display: flex; flex-direction: column; }
+    .branch {
+      display: flex; align-items: center; gap: 16px;
+      padding: 17px 0 17px 4px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .founder-card p { font-size: 13.5px; line-height: 1.75; color: rgba(255,255,255,0.7); }
-    .founder-badge {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 10px; padding: 18px 22px;
-      text-align: center; white-space: nowrap;
+    .branch:last-child { border-bottom: none; }
+    .branch-count {
+      font-family: var(--mono); font-size: 13px; font-weight: 500;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      padding: 3px 9px; flex-shrink: 0;
+      background: var(--paper);
     }
-    .founder-badge strong { display: block; font-size: 28px; font-weight: 700; color: var(--accent-lt); }
-    .founder-badge span { font-size: 11px; color: rgba(255,255,255,0.4); }
+    .branch-name { font-size: 15px; font-weight: 600; }
+    .branch-th { font-size: 13px; color: var(--faint); }
+    .branch-focus { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
 
-    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .team-card {
-      background: var(--surface); border-radius: var(--r);
-      padding: 28px 24px;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
+    /* ── Holdings register ──────────────────────────────── */
+    .register-wrap { overflow-x: auto; margin-top: 56px; border-top: 1px solid var(--ink); }
+    table.register { width: 100%; border-collapse: collapse; min-width: 640px; }
+    .register caption {
+      caption-side: top; text-align: left;
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--muted); padding: 14px 0 12px;
     }
-    .team-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-    .team-role { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
-    .team-card p { font-size: 12.5px; line-height: 1.75; color: var(--muted); }
-
-    /* ── Standards ───────────────────────────────────── */
-    .standards {
-      padding: 80px 0;
-      border-bottom: 1px solid var(--border);
+    .register th, .register td {
+      text-align: left; vertical-align: baseline;
+      padding: 13px 24px 13px 0;
+      border-bottom: 1px solid var(--hairline);
     }
-    .standards h2 {
+    .register thead th {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--faint);
+      border-bottom: 1px solid var(--line);
+    }
+    .register .group-row th {
+      padding-top: 30px;
       font-family: var(--serif);
-      font-size: clamp(26px, 2.5vw, 36px);
-      font-weight: 700; margin-bottom: 40px;
+      font-size: 17px; font-weight: 600; letter-spacing: 0;
+      text-transform: none; color: var(--ink);
+      border-bottom: 1px solid var(--line);
     }
-    .std-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .std-card {
-      background: var(--surface); border-radius: var(--r);
-      padding: 32px 28px; text-align: center;
-      border: 1px solid var(--border);
-      transition: box-shadow var(--tr);
-    }
-    .std-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
-    .std-icon {
-      width: 64px; height: 64px;
-      background: var(--accent-lt); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 20px;
-      transition: background var(--tr), transform var(--tr);
-    }
-    .std-card:hover .std-icon { background: var(--accent); transform: scale(1.08); }
-    .std-card:hover .std-icon svg { stroke: #fff; }
-    .std-icon svg { width: 28px; height: 28px; transition: stroke var(--tr); }
-    .std-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
-    .std-card p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
-    .std-card small { font-size: 11px; color: var(--muted); display: block; margin-top: 4px; font-style: italic; }
-    .std-banner {
-      margin-top: 28px;
-      background: linear-gradient(135deg, var(--accent), #0F2460);
-      color: #fff;
-      border-radius: var(--r); padding: 20px 28px;
-      text-align: center;
-      font-size: 14px; font-weight: 600; letter-spacing: 0.5px;
-    }
+    .register .group-row .th-name { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--faint); margin-left: 12px; }
+    .register .group-row .count { font-family: var(--mono); font-size: 12px; color: var(--navy); float: right; }
+    .register td.co { font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+    .register td.focus { font-size: 14px; color: var(--muted); width: 55%; }
+    .register tbody tr:hover td { background: rgba(30,58,138,0.035); }
 
-    /* ── Footer ───────────────────────────────────────── */
+    /* ── Standards ──────────────────────────────────────── */
+    .std-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border: 1px solid var(--line); }
+    .std-cell {
+      padding: clamp(24px, 3vw, 40px);
+      border-right: 1px solid var(--line);
+    }
+    .std-cell:last-child { border-right: none; }
+    .std-cell .std-code {
+      font-family: var(--mono);
+      font-size: 12px; letter-spacing: 0.12em;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .std-cell h3 {
+      font-family: var(--serif);
+      font-size: 20px; font-weight: 500; margin-bottom: 8px;
+    }
+    .std-cell p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+    .std-cell small { display: block; font-size: 12.5px; color: var(--faint); margin-top: 6px; }
+
+    /* ── Contact band ───────────────────────────────────── */
+    .contact-band { background: var(--navy-deep); color: var(--white); }
+    .contact-band .eyebrow { color: rgba(255,255,255,0.7); }
+    .contact-band .eyebrow::before { background: var(--gold); }
+    .contact-band .eyebrow .th { color: rgba(255,255,255,0.4); }
+    .contact-grid {
+      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(40px, 6vw, 96px); align-items: end;
+    }
+    .contact-band h2 {
+      font-family: var(--serif);
+      font-size: clamp(30px, 3.6vw, 46px);
+      font-weight: 500; line-height: 1.15; letter-spacing: -0.01em;
+      margin-bottom: 18px;
+    }
+    .contact-band p { font-size: 15.5px; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 32em; }
+    .btn-light {
+      display: inline-block;
+      background: var(--paper); color: var(--ink);
+      font-size: 14.5px; font-weight: 600;
+      padding: 15px 32px; border-radius: 2px;
+      transition: background var(--tr);
+    }
+    .btn-light:hover { background: var(--white); }
+    .contact-mail {
+      display: block; margin-top: 20px;
+      font-family: var(--mono); font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      width: fit-content; padding-bottom: 2px;
+      transition: color var(--tr), border-color var(--tr);
+    }
+    .contact-mail:hover { color: var(--white); border-color: var(--white); }
+
+    /* ── Footer ─────────────────────────────────────────── */
     footer {
-      background: var(--footer); color: rgba(255,255,255,0.75);
-      padding: 72px 0 36px;
-      position: relative;
-      overflow: hidden;
-    }
-    footer::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
-    }
-    footer::after {
-      content: 'BI';
-      position: absolute;
-      bottom: -20px; right: -10px;
-      font-family: var(--serif);
-      font-size: 220px; font-weight: 800;
-      color: rgba(255,255,255,0.03);
-      line-height: 1;
-      pointer-events: none;
-      letter-spacing: -8px;
-      user-select: none;
+      background: var(--paper);
+      padding: 64px 0 40px;
+      border-top: 1px solid var(--line);
     }
     .footer-top {
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 48px; margin-bottom: 52px;
-      padding-bottom: 52px; border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 2.5fr) minmax(0, 2.5fr) minmax(0, 3fr);
+      gap: 40px;
+      padding-bottom: 48px; margin-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
     }
-    footer .container { position: relative; z-index: 1; }
-    .footer-brand img { height: 64px; width: auto; margin-bottom: 14px; opacity: 1; }
+    .footer-brand img { height: 56px; width: auto; mix-blend-mode: multiply; margin-bottom: 16px; }
     .footer-brand-name {
       font-family: var(--serif);
-      font-size: 17px; font-weight: 700;
-      color: #fff; margin-bottom: 4px;
-      letter-spacing: -0.3px; line-height: 1.3;
+      font-size: 16px; font-weight: 600; line-height: 1.35; margin-bottom: 2px;
     }
-    .footer-brand-th {
-      font-size: 12px; color: rgba(255,255,255,0.5);
-      margin-bottom: 12px; font-style: italic;
-    }
-    .footer-brand p { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 240px; }
+    .footer-brand-th { font-size: 13px; color: var(--faint); margin-bottom: 18px; }
     .footer-brand address {
-      font-size: 12px; font-style: normal;
-      color: rgba(255,255,255,0.3); line-height: 1.8; margin-top: 16px;
+      font-style: normal; font-size: 13px;
+      color: var(--muted); line-height: 1.8;
     }
+    .footer-brand address .th { color: var(--faint); }
     .footer-col h4 {
-      font-size: 10px; font-weight: 600;
-      letter-spacing: 2px; text-transform: uppercase;
-      color: rgba(255,255,255,0.3); margin-bottom: 18px;
+      font-family: var(--mono);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--faint); margin-bottom: 18px;
     }
     .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 11px; }
-    .footer-col a { font-size: 13px; color: rgba(255,255,255,0.55); transition: color var(--tr); }
-    .footer-col a:hover { color: #fff; }
-    .footer-col p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
-    .footer-bottom {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .footer-bottom p { font-size: 11.5px; color: rgba(255,255,255,0.2); }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { font-size: 14px; color: var(--muted); transition: color var(--tr); }
+    .footer-col a:hover { color: var(--ink); }
+    .legal-row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .legal-row .k { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+    .legal-row .v { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: 12px; color: var(--faint); }
 
-    /* ── Responsive ───────────────────────────────────── */
-    @media (max-width: 960px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .vm-grid, .portfolio-grid, .team-grid { grid-template-columns: 1fr; }
-      .wwd-grid { grid-template-columns: 1fr; }
-      .approach-pillars { flex-direction: column; align-items: flex-start; gap: 28px; }
-      .pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 0 0 28px 0; width: 100%; }
-      .pillar:last-child { border-bottom: none; padding-bottom: 0; }
-      .pillar-divider { display: none; }
-      .approach-label { writing-mode: horizontal-tb; transform: none; }
-      .approach-inner { flex-direction: column; align-items: flex-start; }
-      .std-grid { grid-template-columns: 1fr 1fr; }
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 1020px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .factsheet { max-width: 560px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(3, 1fr); }
+      .stat:nth-child(3) { border-right: none; }
+      .stat:nth-child(-n+3) { border-bottom: 1px solid var(--hairline); }
+      .wwd-grid { grid-template-columns: 1fr; gap: 0; }
+      .wwd-item { border-left: none; border-top: 1px solid var(--line); padding: 28px 0; }
+      .wwd-item:first-child { border-top: none; padding-top: 0; }
+      .wwd-item:last-child { padding-bottom: 0; }
       .footer-top { grid-template-columns: 1fr 1fr; }
-      .founder-card { grid-template-columns: 1fr; }
     }
-    @media (max-width: 640px) {
-      .container { padding: 0 20px; }
+    @media (max-width: 680px) {
       .nav-links { display: none; }
-      .hero { padding: 110px 0 60px; }
-      .with-label { grid-template-columns: 1fr; }
-      .label { writing-mode: horizontal-tb; transform: none; margin-bottom: 6px; }
+      .hero { padding-top: 132px; }
+      .vm-grid { grid-template-columns: 1fr; }
       .std-grid { grid-template-columns: 1fr; }
+      .std-cell { border-right: none; border-bottom: 1px solid var(--line); }
+      .std-cell:last-child { border-bottom: none; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(odd) { border-right: 1px solid var(--hairline); }
+      .stat:nth-child(even) { border-right: none; }
+      .stat:nth-child(-n+4) { border-bottom: 1px solid var(--hairline); }
       .footer-top { grid-template-columns: 1fr; }
-      .footer-bottom { flex-direction: column; text-align: center; }
+      .register td.co { white-space: normal; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ── Navigation ───────────────────────────────────── -->
-  <nav id="navbar">
+  <!-- ── Navigation ─────────────────────────────────────── -->
+  <nav id="navbar" aria-label="Main">
     <div class="nav-inner">
-      <a href="#" class="nav-logo"><img src="Logo BI.png" alt="BI Asset Management" /></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="#contact" class="btn-nav">Get in Touch</a>
+      <a href="#top" class="nav-logo"><img src="Logo BI.png" alt="BI Asset Management" /></a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#approach">What We Do</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#governance">Governance</a></li>
+        </ul>
+        <a href="#contact" class="btn-nav">Contact</a>
+      </div>
     </div>
   </nav>
 
-  <!-- ── Hero ─────────────────────────────────────────── -->
-  <section class="hero">
+  <!-- ── Hero ───────────────────────────────────────────── -->
+  <header class="hero" id="top">
     <div class="container">
-      <div class="hero-inner">
+      <div class="hero-grid">
         <div>
-          <div class="hero-tag">Strategic Investment · Asset Management · VC</div>
-          <h1>Empowering Innovation<br/>Through <em>Strategic</em><br/>Investment</h1>
+          <p class="hero-kicker">Investment Holding Company · <b>Bangkok, Thailand</b> · Est. 2016</p>
+          <h1>Empowering innovation through <em>strategic</em> investment.</h1>
           <p class="hero-sub">
             BI Asset Management Co., Ltd. is a Thai investment holding company focused on strategic investment, SME turnaround, and AI-driven business transformation.
           </p>
           <p class="hero-th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</p>
-          <a href="#about" class="btn-primary">Learn More &nbsp;↓</a>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn-primary">View Portfolio</a>
+            <a href="#about" class="link-quiet">About the company</a>
+          </div>
         </div>
-        <div class="hero-photos">
-          <div class="photo-card"><img src="https://i.pravatar.cc/300?img=12" alt="" loading="lazy"/></div>
-          <div class="photo-card"><img src="https://i.pravatar.cc/300?img=47" alt="" loading="lazy"/></div>
-          <div class="photo-card"><img src="https://i.pravatar.cc/300?img=32" alt="" loading="lazy"/></div>
-          <div class="photo-card"><img src="https://i.pravatar.cc/300?img=25" alt="" loading="lazy"/></div>
-          <div class="photo-card"><img src="https://i.pravatar.cc/300?img=59" alt="" loading="lazy"/></div>
+        <aside class="factsheet" aria-label="Company fact sheet">
+          <div class="factsheet-head"><span>Fact Sheet</span><span>2026</span></div>
+          <div class="fact-row">
+            <span class="fact-key">Registered Capital</span>
+            <span class="fact-val strong">฿320,000,000</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Founded</span>
+            <span class="fact-val">2 February 2016</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Portfolio</span>
+            <span class="fact-val">20+ companies · 5 industries</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Group Employees</span>
+            <span class="fact-val">250+</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-key">Registration No.</span>
+            <span class="fact-val">0105559019479</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Stats band -->
+    <div class="stats">
+      <div class="container" style="padding-left:0; padding-right:0; max-width:100%;">
+        <div class="stats-inner container">
+          <div class="stat"><div class="stat-num">2016</div><div class="stat-label">Founded</div></div>
+          <div class="stat"><div class="stat-num">฿320M</div><div class="stat-label">Registered Capital</div></div>
+          <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Portfolio Companies</div></div>
+          <div class="stat"><div class="stat-num">250+</div><div class="stat-label">Employees</div></div>
+          <div class="stat"><div class="stat-num">5</div><div class="stat-label">Industries</div></div>
+          <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Years Active</div></div>
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ── Stats Strip ──────────────────────────────────── -->
-  <div class="stats-strip">
-    <div class="container" style="padding:0;">
-      <div class="stats-inner">
-        <div class="stat-box"><div class="stat-box-num">2016</div><div class="stat-box-label">Founded</div></div>
-        <div class="stat-box"><div class="stat-box-num">฿320M</div><div class="stat-box-label">Registered Capital</div></div>
-        <div class="stat-box"><div class="stat-box-num">20+</div><div class="stat-box-label">Portfolio Companies</div></div>
-        <div class="stat-box"><div class="stat-box-num">250+</div><div class="stat-box-label">Employees</div></div>
-        <div class="stat-box"><div class="stat-box-num">5</div><div class="stat-box-label">Industries</div></div>
-        <div class="stat-box"><div class="stat-box-num">9+</div><div class="stat-box-label">Years Active</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── About ─────────────────────────────────────────── -->
-  <section class="about fade-up" id="about">
+  <!-- ── About ──────────────────────────────────────────── -->
+  <section class="section about reveal" id="about">
     <div class="container">
-      <div class="with-label">
-        <span class="label">About Us</span>
+      <p class="eyebrow">About <span class="th">เกี่ยวกับเรา</span></p>
+      <div class="about-grid">
         <div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
-            <div>
-              <h2>Who We Are</h2>
-              <p>
-                BI Asset Management is a Thai investment holding company specialising in strategic investment and new venture creation. We identify underperforming businesses and transform them into strong, scalable, data-driven enterprises.
-              </p>
-              <div class="strategy-pill">
-                Strategy: <span>Capital</span> + <span>Operations</span> + <span>Technology</span>
-              </div>
-              <div class="chips">
-                <span class="chip">SME Turnaround</span>
-                <span class="chip">AI Transformation</span>
-                <span class="chip">Multi-Industry Management</span>
-                <span class="chip">Data-Driven Growth</span>
-              </div>
+          <h2 class="section-title">A holding company that builds, not just holds.</h2>
+          <p class="lede">
+            We identify underperforming businesses with strong fundamentals and transform them into scalable, data-driven enterprises.
+          </p>
+          <p>
+            BI Asset Management specialises in strategic investment and new venture creation. Rather than passive ownership, we take an operator's seat — restructuring finances, rebuilding processes, and embedding technology across every company in the group.
+          </p>
+        </div>
+        <div class="equation" aria-label="Investment strategy">
+          <p class="equation-label">Our Operating Model</p>
+          <div class="equation-terms">
+            <div class="eq-term">
+              <span class="eq-op" aria-hidden="true">&nbsp;</span>
+              <span class="eq-name">Capital</span>
+              <span class="eq-desc">Strategic funding &amp; financial structuring</span>
             </div>
-            <div class="about-photo">
-              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=700&h=520&fit=crop&q=80" alt="BI Asset Management team" loading="lazy"/>
+            <div class="eq-term">
+              <span class="eq-op" aria-hidden="true">+</span>
+              <span class="eq-name">Operations</span>
+              <span class="eq-desc">Hands-on management &amp; restructuring</span>
             </div>
+            <div class="eq-term">
+              <span class="eq-op" aria-hidden="true">+</span>
+              <span class="eq-name">Technology</span>
+              <span class="eq-desc">AI, automation, ERP &amp; data systems</span>
+            </div>
+          </div>
+          <div class="eq-result">
+            <span class="eq-op" aria-hidden="true">=</span>
+            <span class="eq-name">Scalable enterprise</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── What We Do ───────────────────────────────────── -->
-  <section class="whatwedo fade-up">
+  <!-- ── What we do ─────────────────────────────────────── -->
+  <section class="section reveal" id="approach">
     <div class="container">
-      <div class="with-label">
-        <span class="label">What We Do</span>
-        <div>
-          <h2 style="font-family:var(--serif); font-size:clamp(28px,3vw,40px); font-weight:700; margin-bottom:10px; letter-spacing:-0.3px;">How We Create Value</h2>
-          <p style="font-size:14.5px; color:var(--muted); margin-bottom:40px; max-width:560px; line-height:1.8;">We don't just invest — we roll up our sleeves. BI Asset Management integrates capital, hands-on operations, and cutting-edge technology to turn underperforming businesses into scalable, data-driven enterprises.</p>
-          <div class="wwd-grid">
-            <div class="wwd-card">
-              <div class="wwd-num">01</div>
-              <div class="wwd-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
-                </svg>
-              </div>
-              <h3>SME Turnaround</h3>
-              <p>We identify struggling small and medium-sized businesses with strong fundamentals and transform them through strategic restructuring, financial optimisation, and operational improvement — restoring profitability and long-term growth.</p>
-              <div class="wwd-tag">การพลิกฟื้นธุรกิจ</div>
-            </div>
-            <div class="wwd-card">
-              <div class="wwd-num">02</div>
-              <div class="wwd-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
-                </svg>
-              </div>
-              <h3>AI &amp; Digital Transformation</h3>
-              <p>We accelerate growth by embedding AI, ERP systems, automation, and data analytics into our portfolio companies — replacing manual processes with intelligent, scalable systems that drive real competitive advantage.</p>
-              <div class="wwd-tag">การทรานส์ฟอร์มด้วย AI</div>
-            </div>
-            <div class="wwd-card">
-              <div class="wwd-num">03</div>
-              <div class="wwd-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              </div>
-              <h3>Multi-Industry Management</h3>
-              <p>We actively manage a diversified group of 20+ companies across Technology, Agriculture, Hospitality, Bio-Tech, and Retail — sharing best practices, talent, and infrastructure to create synergies across the entire portfolio.</p>
-              <div class="wwd-tag">การบริหารธุรกิจหลายอุตสาหกรรม</div>
-            </div>
-          </div>
+      <p class="eyebrow">What We Do <span class="th">สิ่งที่เราทำ</span></p>
+      <h2 class="section-title">How we create value</h2>
+      <p class="wwd-intro">
+        We don't just invest — we operate. Each engagement combines investment capital with hands-on management and a standing technology team, applied in three ways.
+      </p>
+      <div class="wwd-grid">
+        <div class="wwd-item">
+          <p class="wwd-th">การพลิกฟื้นธุรกิจ</p>
+          <h3>SME Turnaround</h3>
+          <p>We acquire struggling small and medium-sized businesses with strong fundamentals, then restore profitability through strategic restructuring, financial optimisation, and operational improvement.</p>
+        </div>
+        <div class="wwd-item">
+          <p class="wwd-th">การทรานส์ฟอร์มด้วย AI</p>
+          <h3>AI &amp; Digital Transformation</h3>
+          <p>We embed AI, ERP systems, automation, and data analytics into portfolio companies — replacing manual processes with intelligent, scalable systems that compound into real competitive advantage.</p>
+        </div>
+        <div class="wwd-item">
+          <p class="wwd-th">การบริหารธุรกิจหลายอุตสาหกรรม</p>
+          <h3>Multi-Industry Management</h3>
+          <p>We actively manage a diversified group of 20+ companies across five industries, sharing best practices, talent, and infrastructure to create synergies across the entire portfolio.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Our Approach (3 Pillars) ──────────────────────── -->
-  <section class="approach fade-up">
+  <!-- ── Vision & Mission ───────────────────────────────── -->
+  <section class="section vision reveal">
     <div class="container">
-      <div class="approach-inner">
-        <div class="approach-label">Our Strategy</div>
-        <div class="approach-pillars">
-          <div class="pillar">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-              </svg>
-            </div>
-            <h3>Capital</h3>
-            <p>Strategic funding and financial structuring to fuel growth at every stage of the business lifecycle.</p>
-          </div>
-          <div class="pillar-divider">+</div>
-          <div class="pillar">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
-              </svg>
-            </div>
-            <h3>Operations</h3>
-            <p>Hands-on management, restructuring, and process excellence to unlock efficiency and profitability.</p>
-          </div>
-          <div class="pillar-divider">+</div>
-          <div class="pillar">
-            <div class="pillar-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-              </svg>
-            </div>
-            <h3>Technology</h3>
-            <p>AI, automation, ERP, and data systems that transform businesses into intelligent, scalable enterprises.</p>
-          </div>
+      <p class="eyebrow">Direction <span class="th">วิสัยทัศน์และพันธกิจ</span></p>
+      <div class="vm-grid">
+        <div class="vm-block">
+          <h3>Vision</h3>
+          <p class="th">สร้างธุรกิจที่เติบโตได้จริง ด้วยการผสาน &ldquo;เงินทุน&ndash;เทคโนโลยี&ndash;การบริหารปฏิบัติการ&rdquo; อย่างเป็นระบบ</p>
+          <p class="en">To build scalable, high-performing companies by integrating capital, technology, and operational excellence.</p>
+        </div>
+        <div class="vm-block">
+          <h3>Mission</h3>
+          <p class="th">ยกระดับและพลิกฟื้น SME ให้แข็งแรง ขยายได้ และขับเคลื่อนด้วยข้อมูลและเทคโนโลยี</p>
+          <p class="en">To turn underperforming SMEs into strong, data-driven, scalable businesses through investment, restructuring, digital transformation, and technology.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Vision & Mission ──────────────────────────────── -->
-  <section class="vision fade-up">
+  <!-- ── Portfolio ──────────────────────────────────────── -->
+  <section class="section reveal" id="portfolio">
     <div class="container">
-      <div class="with-label">
-        <span class="label">Vision &amp; Mission</span>
-        <div>
-          <h2>Our Direction</h2>
-          <div class="vm-grid">
-            <div class="vm-card">
-              <h3>Vision</h3>
-              <p>สร้างธุรกิจที่เติบโตได้จริง ด้วยการผสาน "เงินทุน–เทคโนโลยี–การบริหารปฏิบัติการ" อย่างเป็นระบบ</p>
-              <p class="en">To build scalable, high-performing companies by integrating capital, technology, and operational excellence.</p>
+      <p class="eyebrow">Portfolio <span class="th">พอร์ตธุรกิจ</span></p>
+      <h2 class="section-title">Group structure &amp; holdings</h2>
+      <p class="wwd-intro">20+ companies across five industries, actively managed under one group.</p>
+
+      <!-- Group structure schematic -->
+      <div class="structure-wrap" role="img" aria-label="Group structure: BI Asset Management holds companies in Technology, Retail and Service, Hospitality, Agriculture, and Bio-Tech.">
+        <div class="structure">
+          <div class="structure-root">
+            <div class="name">BI Asset Management Co.,&nbsp;Ltd.</div>
+            <div class="sub">Holding Company</div>
+          </div>
+          <div class="structure-lines" aria-hidden="true">
+            <svg viewBox="0 0 64 100" preserveAspectRatio="none">
+              <path d="M0 50 H24" stroke="#14202F" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
+              <path d="M24 10 V90" stroke="#14202F" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
+              <path d="M24 10 H64 M24 30 H64 M24 50 H64 M24 70 H64 M24 90 H64" stroke="#14202F" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" opacity="0.45"/>
+            </svg>
+          </div>
+          <div class="structure-branches">
+            <div class="branch">
+              <span class="branch-count">7</span>
+              <span class="branch-name">Technology</span>
+              <span class="branch-th">เทคโนโลยี</span>
+              <span class="branch-focus">Software · AI · ERP · IoT</span>
             </div>
-            <div class="vm-card">
-              <h3>Mission</h3>
-              <p>ยกระดับและพลิกฟื้น SME ให้แข็งแรง ขยายได้ และขับเคลื่อนด้วยข้อมูลและเทคโนโลยี</p>
-              <p class="en">To turn underperforming SMEs into strong, data-driven, scalable businesses through investment, restructuring, digital transformation, and technology.</p>
+            <div class="branch">
+              <span class="branch-count">4</span>
+              <span class="branch-name">Retail &amp; Service</span>
+              <span class="branch-th">ค้าปลีกและบริการ</span>
+              <span class="branch-focus">Trading · Repair · Processing</span>
+            </div>
+            <div class="branch">
+              <span class="branch-count">3</span>
+              <span class="branch-name">Hospitality</span>
+              <span class="branch-th">โรงแรมและที่พัก</span>
+              <span class="branch-focus">Residences · Real estate services</span>
+            </div>
+            <div class="branch">
+              <span class="branch-count">2</span>
+              <span class="branch-name">Agriculture</span>
+              <span class="branch-th">การเกษตร</span>
+              <span class="branch-focus">Smart farming</span>
+            </div>
+            <div class="branch">
+              <span class="branch-count">1</span>
+              <span class="branch-name">Bio-Tech</span>
+              <span class="branch-th">เทคโนโลยีชีวภาพ</span>
+              <span class="branch-focus">Health &amp; longevity</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ── Portfolio ─────────────────────────────────────── -->
-  <section class="portfolio fade-up" id="portfolio">
-    <div class="container">
-      <div class="with-label">
-        <span class="label">Portfolio</span>
-        <div>
-          <h2>Portfolio Overview</h2>
-          <p class="portfolio-sub">20+ Companies across 5 Industries — พอร์ตธุรกิจ</p>
-          <div class="portfolio-grid">
+      <!-- Holdings register -->
+      <div class="register-wrap">
+        <table class="register">
+          <caption>Register of Holdings</caption>
+          <thead>
+            <tr><th scope="col">Company</th><th scope="col">Business Focus</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><th scope="colgroup" colspan="2">Technology <span class="th-name">เทคโนโลยี</span><span class="count">7 companies</span></th></tr>
+            <tr><td class="co">Soft Asset Co., Ltd.</td><td class="focus">Software development</td></tr>
+            <tr><td class="co">Machine Logic Co., Ltd.</td><td class="focus">Real estate trading system</td></tr>
+            <tr><td class="co">Brainiacs Group Co., Ltd.</td><td class="focus">Stock market investment software</td></tr>
+            <tr><td class="co">Tech Business Co., Ltd.</td><td class="focus">ERP system (NexFlow) &amp; software</td></tr>
+            <tr><td class="co">Tekar Co., Ltd.</td><td class="focus">Farming IoT &amp; smart farming AI</td></tr>
+            <tr><td class="co">Marketing Wealth Co., Ltd.</td><td class="focus">Martech solutions</td></tr>
+            <tr><td class="co">AI AI AI Co., Ltd.</td><td class="focus">RPA &amp; AI systems development</td></tr>
 
-            <div class="industry-card">
-              <div class="industry-head">
-                <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3>Technology</h3>
-                  <span>เทคโนโลยี</span>
-                </div>
-                <span class="industry-badge">7 Companies</span>
-              </div>
-              <ul class="company-list">
-                <li><strong>Soft Asset Co., Ltd.</strong> — Software development</li>
-                <li><strong>Machine Logic Co., Ltd.</strong> — Real estate trading system</li>
-                <li><strong>Brainiacs Group Co., Ltd.</strong> — Stock market investment software</li>
-                <li><strong>Tech Business Co., Ltd.</strong> — ERP system (NexFlow) &amp; software</li>
-                <li><strong>Tekar Co., Ltd.</strong> — Farming IoT &amp; Smart Farming AI</li>
-                <li><strong>Marketing Wealth Co., Ltd.</strong> — Martech solutions</li>
-                <li><strong>AI AI AI Co., Ltd.</strong> — RPA &amp; AI systems development</li>
-              </ul>
-            </div>
+            <tr class="group-row"><th scope="colgroup" colspan="2">Retail &amp; Service <span class="th-name">ค้าปลีกและบริการ</span><span class="count">4 companies</span></th></tr>
+            <tr><td class="co">Pitichaan Co., Ltd.</td><td class="focus">Agricultural processing factory &amp; marketing consultancy</td></tr>
+            <tr><td class="co">Kumakuma Co., Ltd.</td><td class="focus">Mobile device retail &amp; repair</td></tr>
+            <tr><td class="co">Eve Technology Co., Ltd.</td><td class="focus">Electronics trading</td></tr>
+            <tr><td class="co">Xcite Hitec Company Limited</td><td class="focus">Electronics repair &amp; sales</td></tr>
 
-            <div class="industry-card">
-              <div class="industry-head">
-                <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3>Hospitality</h3>
-                  <span>โรงแรมและที่พัก</span>
-                </div>
-                <span class="industry-badge">3 Companies</span>
-              </div>
-              <ul class="company-list">
-                <li><strong>M3 &amp; M4 Resident Co., Ltd.</strong> — Residential services</li>
-                <li><strong>Anomatel Company Limited</strong> — Hospitality services</li>
-                <li><strong>Mission 2 Co., Ltd.</strong> — Real estate service network</li>
-              </ul>
-            </div>
+            <tr class="group-row"><th scope="colgroup" colspan="2">Hospitality <span class="th-name">โรงแรมและที่พัก</span><span class="count">3 companies</span></th></tr>
+            <tr><td class="co">M3 &amp; M4 Resident Co., Ltd.</td><td class="focus">Residential services</td></tr>
+            <tr><td class="co">Anomatel Company Limited</td><td class="focus">Hospitality services</td></tr>
+            <tr><td class="co">Mission 2 Co., Ltd.</td><td class="focus">Real estate service network</td></tr>
 
-            <div class="industry-card">
-              <div class="industry-head">
-                <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3>Bio-Tech</h3>
-                  <span>เทคโนโลยีชีวภาพ</span>
-                </div>
-                <span class="industry-badge">1 Company</span>
-              </div>
-              <ul class="company-list">
-                <li><strong>Longevity Groups Co., Ltd.</strong> — Anti-aging health products</li>
-              </ul>
-            </div>
+            <tr class="group-row"><th scope="colgroup" colspan="2">Agriculture <span class="th-name">การเกษตร</span><span class="count">2 companies</span></th></tr>
+            <tr><td class="co">Mae Jard Farms Co., Ltd.</td><td class="focus">Modern smart farm</td></tr>
+            <tr><td class="co">Mae Jard Farms Nakornprathom Co., Ltd.</td><td class="focus">Agricultural farm</td></tr>
 
-            <div class="industry-card">
-              <div class="industry-head">
-                <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z"/><path d="M12 12v10"/><path d="M2 12h20"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3>Agriculture</h3>
-                  <span>การเกษตร</span>
-                </div>
-                <span class="industry-badge">2 Companies</span>
-              </div>
-              <ul class="company-list">
-                <li><strong>Mae Jard Farms Co., Ltd.</strong> — Modern smart farm</li>
-                <li><strong>Mae Jard Farms Nakornprathom Co., Ltd.</strong> — Agricultural farm</li>
-              </ul>
-            </div>
-
-            <div class="industry-card" style="grid-column: 1 / -1;">
-              <div class="industry-head">
-                <div class="industry-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
-                  </svg>
-                </div>
-                <div>
-                  <h3>Retail &amp; Service</h3>
-                  <span>ค้าปลีกและบริการ</span>
-                </div>
-                <span class="industry-badge">4 Companies</span>
-              </div>
-              <ul class="company-list" style="display:grid; grid-template-columns:1fr 1fr; gap:8px 32px;">
-                <li><strong>Pitichaan Co., Ltd.</strong> — Agricultural processing factory &amp; marketing consultancy</li>
-                <li><strong>Kumakuma Co., Ltd.</strong> — Mobile device retail &amp; repair</li>
-                <li><strong>Eve Technology Co., Ltd.</strong> — Electronics trading</li>
-                <li><strong>Xcite Hitec Company Limited</strong> — Electronics repair &amp; sales</li>
-              </ul>
-            </div>
-
-          </div>
-        </div>
+            <tr class="group-row"><th scope="colgroup" colspan="2">Bio-Tech <span class="th-name">เทคโนโลยีชีวภาพ</span><span class="count">1 company</span></th></tr>
+            <tr><td class="co">Longevity Groups Co., Ltd.</td><td class="focus">Anti-aging health products</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <!-- ── Standards ──────────────────────────────────────── -->
-  <section class="standards fade-up">
+  <section class="section reveal" id="governance">
     <div class="container">
-      <div class="with-label">
-        <span class="label">Governance</span>
-        <div>
-          <h2>Standards &amp; Governance</h2>
-          <div class="std-grid">
-            <div class="std-card">
-              <div class="std-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-              </div>
-              <h3>TFRS</h3>
-              <p>Thai Financial Reporting Standards</p>
-              <small>มาตรฐานการรายงานทางการเงิน</small>
-            </div>
-            <div class="std-card">
-              <div class="std-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                </svg>
-              </div>
-              <h3>ISO 9001:2015</h3>
-              <p>Quality Management System</p>
-              <small>ระบบบริหารคุณภาพ</small>
-            </div>
-            <div class="std-card">
-              <div class="std-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#1E3A8A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/>
-                </svg>
-              </div>
-              <h3>SOP &amp; Compliance</h3>
-              <p>Standard Operating Procedures</p>
-              <small>ระบบปฏิบัติการมาตรฐาน</small>
-            </div>
-          </div>
-          <div class="std-banner">Committed to Excellence and Transparency</div>
+      <p class="eyebrow">Governance <span class="th">มาตรฐานและธรรมาภิบาล</span></p>
+      <h2 class="section-title">Standards we operate by</h2>
+      <div class="std-grid">
+        <div class="std-cell">
+          <p class="std-code">Reporting</p>
+          <h3>TFRS</h3>
+          <p>Thai Financial Reporting Standards across all group companies.</p>
+          <small>มาตรฐานการรายงานทางการเงิน</small>
+        </div>
+        <div class="std-cell">
+          <p class="std-code">Quality</p>
+          <h3>ISO 9001:2015</h3>
+          <p>Certified quality management system.</p>
+          <small>ระบบบริหารคุณภาพ</small>
+        </div>
+        <div class="std-cell">
+          <p class="std-code">Process</p>
+          <h3>SOP &amp; Compliance</h3>
+          <p>Standard operating procedures and compliance controls group-wide.</p>
+          <small>ระบบปฏิบัติการมาตรฐาน</small>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ── Contact band ───────────────────────────────────── -->
+  <section class="section contact-band reveal" id="contact">
+    <div class="container">
+      <p class="eyebrow">Contact <span class="th">ติดต่อเรา</span></p>
+      <div class="contact-grid">
+        <div>
+          <h2>Own a business with strong fundamentals but stalled growth?</h2>
+          <p>We partner with founders and owners across Thailand — as investors, operators, and technology partners. Write to us and our team will respond within two business days.</p>
+        </div>
+        <div>
+          <a href="mailto:Admin@biassetgroup.com" class="btn-light">Email Us</a>
+          <a href="mailto:Admin@biassetgroup.com" class="contact-mail">Admin@biassetgroup.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <!-- ── Footer / Contact ───────────────────────────────── -->
-  <footer id="contact">
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer>
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
+          <img src="Logo BI.png" alt="" />
           <div class="footer-brand-name">BI Asset Management Company Limited</div>
           <div class="footer-brand-th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</div>
-          <p>Empowering Innovation Through Strategic Investment</p>
-          <address style="margin-top:16px; font-style:normal; font-size:12px; color:rgba(255,255,255,0.4); line-height:1.85;">
+          <address>
             The Pride Village Pattanakarn<br/>
             477/1 Soi Pattanakarn 30, Pattanakarn Road<br/>
             Suan Luang, Bangkok 10250<br/>
-            <span style="font-style:italic; color:rgba(255,255,255,0.28);">477/1 หมู่บ้าน เดอะไพร์ด พัฒนาการ ซอยพัฒนาการ 30<br/>ถนนพัฒนาการ แขวงสวนหลวง เขตสวนหลวง กรุงเทพฯ 10250</span>
+            <span class="th">477/1 หมู่บ้าน เดอะไพร์ด พัฒนาการ ซอยพัฒนาการ 30<br/>ถนนพัฒนาการ แขวงสวนหลวง เขตสวนหลวง กรุงเทพฯ 10250</span>
           </address>
-          <p style="margin-top:12px;"><a href="mailto:Admin@biassetgroup.com" style="color:rgba(255,255,255,0.55); transition:color 0.25s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Admin@biassetgroup.com</a></p>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <ul>
-            <li><a href="#about">About Us</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#approach">What We Do</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#governance">Governance</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
@@ -1088,23 +826,18 @@
           <h4>Industries</h4>
           <ul>
             <li><a href="#portfolio">Technology</a></li>
-            <li><a href="#portfolio">Bio-Tech</a></li>
+            <li><a href="#portfolio">Retail &amp; Service</a></li>
             <li><a href="#portfolio">Hospitality</a></li>
             <li><a href="#portfolio">Agriculture</a></li>
-            <li><a href="#portfolio">Retail &amp; Service</a></li>
+            <li><a href="#portfolio">Bio-Tech</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contact Us</h4>
-          <p><a href="mailto:Admin@biassetgroup.com" style="color:rgba(255,255,255,0.55);">Admin@biassetgroup.com</a></p>
-        </div>
-        <div class="footer-col">
-          <h4>Legal Info</h4>
-          <p>Registration No.<br/>0105559019479</p>
-          <br/>
-          <p>Tax ID<br/>0105559019479</p>
-          <br/>
-          <p>Registered Capital<br/>฿320,000,000</p>
+          <h4>Legal</h4>
+          <div class="legal-row"><span class="k">Registration No.</span><span class="v">0105559019479</span></div>
+          <div class="legal-row"><span class="k">Tax ID</span><span class="v">0105559019479</span></div>
+          <div class="legal-row"><span class="k">Registered Capital</span><span class="v">฿320,000,000</span></div>
+          <div class="legal-row"><span class="k">Email</span><span class="v"><a href="mailto:Admin@biassetgroup.com">Admin@biassetgroup.com</a></span></div>
         </div>
       </div>
       <div class="footer-bottom">
@@ -1115,22 +848,27 @@
   </footer>
 
   <script>
-    // Nav scroll effect
+    // Nav border on scroll
     const nav = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
+      nav.classList.toggle('scrolled', window.scrollY > 24);
     }, { passive: true });
 
-    // Scroll fade-in animation
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    // Scroll reveal
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
   </script>
 </body>
 </html>
