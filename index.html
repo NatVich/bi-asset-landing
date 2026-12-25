@@ -5,870 +5,654 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BI Asset Management Co., Ltd. — Strategic Investment Holding, Bangkok</title>
   <meta name="description" content="BI Asset Management Co., Ltd. is a Thai investment holding company focused on strategic investment, SME turnaround, and AI-driven business transformation." />
+  <meta name="theme-color" content="#EFEDE6" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>document.documentElement.classList.add('js');</script>
   <style>
-    /* ── Reset & Tokens ─────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
+    /* ── Tokens ─────────────────────────────────────────────
+       One ink on cream: every blue here is the logo's blue,
+       darkened for reading or thinned for secondary text.   */
     :root {
-      --paper:   #EFEDE6;            /* CI cream — matches logo plate */
-      --paper-2: #E7E4DA;            /* slightly deeper cream for alt bands */
-      --ink:     #14202F;            /* near-black navy ink */
-      --navy:    #1E3A8A;            /* CI blue */
-      --navy-deep: #16294F;
-      --muted:   #5A6172;
-      --faint:   #8A8F9C;
-      --line:    rgba(20,32,47,0.16);
-      --hairline: rgba(20,32,47,0.10);
-      --gold:    #A8853B;
-      --white:   #FFFFFF;
+      --ink:      #273A93;   /* sampled from Logo BI.png */
+      --ink-deep: #1D2C74;   /* pressed / hover */
+      --text:     #182152;
+      --soft:     #4A5488;
+      --cream:    #EFEDE6;   /* CI cream */
+      --paper:    #FFFFFF;
+      --wash:     #DCDFEB;   /* the ink at about 12% on cream */
+      --on-ink:   #CDD2EA;   /* secondary text on the blue */
+      --rule:     rgba(39, 58, 147, 0.22);
 
-      --serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
-      --sans:  'IBM Plex Sans', 'IBM Plex Sans Thai', system-ui, sans-serif;
-      --mono:  'IBM Plex Mono', ui-monospace, monospace;
+      --display: 'Fahkwang', 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+      --body:    'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
 
-      --pad: clamp(24px, 5vw, 48px);
-      --tr: 0.22s ease;
+      --bar: 88px;
+      --gutter: clamp(20px, 5vw, 64px);
+      --section: clamp(68px, 9vw, 128px);
     }
 
-    html { scroll-behavior: smooth; }
+    /* ── Base ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--bar); -webkit-text-size-adjust: 100%; }
     body {
-      font-family: var(--sans);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 16px;
-      line-height: 1.6;
+      font-family: var(--body);
+      font-size: 19px; line-height: 1.65;
+      color: var(--text); background: var(--cream);
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+    img, svg { display: block; }
+    a { color: inherit; }
+    ul, ol { list-style: none; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+    :lang(th) { letter-spacing: 0; }
+    .nb { white-space: nowrap; }             /* keeps Thai compounds whole */
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+    .wrap { max-width: calc(1240px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+    .section { padding-block: var(--section); }
+    .section-joined { padding-top: 0; }      /* continues the section above */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip {
+      position: fixed; left: 16px; top: -80px; z-index: 60;
+      background: var(--ink); color: var(--cream); padding: 12px 20px; border-radius: 999px;
+    }
+    .skip:focus { top: 16px; }
 
-    /* Bilingual eyebrow: EN — TH */
-    .eyebrow {
-      display: flex; align-items: baseline; gap: 14px;
-      font-size: 12px; font-weight: 600;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--navy);
-      margin-bottom: 22px;
-    }
-    .eyebrow .th {
-      font-weight: 400; letter-spacing: 0;
-      text-transform: none; color: var(--faint); font-size: 13px;
-    }
-    .eyebrow::before {
-      content: ''; width: 28px; height: 1px;
-      background: var(--navy); align-self: center; flex-shrink: 0;
-    }
+    /* Heading with its Thai name underneath */
+    .title { font-size: clamp(32px, 4vw, 52px); line-height: 1.14; letter-spacing: -0.02em; color: var(--ink); }
+    .title-th { font-size: 20px; line-height: 1.6; color: var(--soft); margin-top: 10px; }
 
-    h2.section-title {
-      font-family: var(--serif);
-      font-size: clamp(28px, 3.4vw, 42px);
-      font-weight: 500; line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-bottom: 20px;
-      max-width: 18em;
+    /* Round ends mean "press me", like the ends of the logo's line */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 54px; padding: 10px 30px;
+      font: 600 18px/1.3 var(--body); text-decoration: none;
+      border: 2px solid transparent; border-radius: 999px; cursor: pointer;
+      transition: background-color .15s, color .15s, border-color .15s;
     }
+    .btn-ink { background: var(--ink); color: var(--cream); }
+    .btn-ink:hover { background: var(--ink-deep); }
+    .btn-cream { background: var(--cream); color: var(--ink); }
+    .btn-cream:hover { background: var(--paper); }
+    .btn-line { background: none; color: var(--cream); border-color: var(--on-ink); }
+    .btn-line:hover { background: var(--ink-deep); border-color: var(--cream); }
 
-    .section { padding: clamp(72px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
+    /* ── Header ─────────────────────────────────────────── */
+    .bar { position: sticky; top: 0; z-index: 50; background: var(--cream); box-shadow: 0 1px 0 var(--rule); }
+    .bar-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--bar); }
+    .brand { display: flex; align-items: center; gap: 18px; text-decoration: none; }
+    .brand img { width: 150px; height: auto; }
+    .brand-name { font: 600 18px/1.25 var(--display); color: var(--ink); }
+    .brand-name span { display: block; font: 400 15px/1.5 var(--body); color: var(--soft); }
 
-    /* ── Navigation ─────────────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: var(--paper);
-      border-bottom: 1px solid transparent;
-      transition: border-color var(--tr), box-shadow var(--tr);
+    .menu { display: flex; align-items: center; gap: 34px; }
+    .menu a:not(.btn) {
+      position: relative; padding-block: 10px;
+      font-size: 18px; font-weight: 500; text-decoration: none;
     }
-    nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 1px 0 rgba(20,32,47,0.03); }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 80px; max-width: 1200px; margin: 0 auto; padding: 0 var(--pad);
+    .menu a:not(.btn)::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px;
+      background: var(--ink); border-radius: 3px;
+      transform: scaleX(0); transform-origin: left; transition: transform .2s ease-out;
     }
-    .nav-logo img { height: 60px; width: auto; mix-blend-mode: multiply; }
-    .nav-right { display: flex; align-items: center; gap: 36px; }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      font-size: 14px; font-weight: 500; color: var(--muted);
-      padding-bottom: 3px; border-bottom: 1px solid transparent;
-      transition: color var(--tr), border-color var(--tr);
-    }
-    .nav-links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-    .btn-nav {
-      font-size: 13.5px; font-weight: 600;
-      color: var(--white); background: var(--navy);
-      padding: 11px 22px; border-radius: 2px;
-      letter-spacing: 0.02em;
-      transition: background var(--tr);
-    }
-    .btn-nav:hover { background: var(--navy-deep); }
+    .menu a:not(.btn):hover::after, .menu a[aria-current]::after { transform: none; }
+    .menu .btn { min-height: 46px; padding-inline: 24px; }
+    .menu-btn { display: none; }
 
-    /* ── Scroll reveal ──────────────────────────────────── */
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
-
-    /* ── Hero ───────────────────────────────────────────── */
-    .hero { padding: 168px 0 0; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-      gap: clamp(40px, 6vw, 88px);
-      align-items: start;
-      padding-bottom: clamp(64px, 8vw, 104px);
-    }
-    .hero-kicker {
-      font-family: var(--mono);
-      font-size: 12px; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--muted);
-      margin-bottom: 28px;
-    }
-    .hero-kicker b { color: var(--navy); font-weight: 500; }
+    /* ── Hero ───────────────────────────────────────────────
+       The logo's line, drawn large, is the operating model.
+       Arc and labels share one coordinate box, so the stops
+       stay on the line at any width.                        */
+    .hero { background: var(--ink); color: var(--cream); overflow: hidden; overflow: clip; }
+    .hero-in { position: relative; min-height: 846px; padding-top: 64px; }
     .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(40px, 5.4vw, 66px);
-      font-weight: 500; line-height: 1.08;
-      letter-spacing: -0.015em;
-      margin-bottom: 28px;
+      font-size: clamp(40px, 5.5vw, 78px); font-weight: 500;
+      line-height: 1.07; letter-spacing: -0.03em; max-width: 13.4em;
     }
-    .hero h1 em { font-style: italic; color: var(--navy); }
-    .hero-sub {
-      font-size: 17px; line-height: 1.75; color: var(--muted);
-      max-width: 30em; margin-bottom: 14px;
-    }
-    .hero-th { font-size: 15px; color: var(--faint); margin-bottom: 40px; }
-    .hero-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-block;
-      background: var(--navy); color: var(--white);
-      font-size: 14.5px; font-weight: 600;
-      padding: 15px 32px; border-radius: 2px;
-      letter-spacing: 0.02em;
-      transition: background var(--tr);
-    }
-    .btn-primary:hover { background: var(--navy-deep); }
-    .link-quiet {
-      font-size: 14.5px; font-weight: 500; color: var(--ink);
-      border-bottom: 1px solid var(--ink); padding-bottom: 2px;
-      transition: color var(--tr), border-color var(--tr);
-    }
-    .link-quiet:hover { color: var(--navy); border-color: var(--navy); }
+    .hero-sub { max-width: 31em; margin-top: 26px; font-size: 20px; color: var(--on-ink); }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .hero-copy { position: relative; z-index: 1; width: fit-content; }
 
-    /* Fact sheet — term-sheet style */
-    .factsheet {
-      border: 1px solid var(--line);
-      background: var(--paper);
-      margin-top: 10px;
+    .line { position: absolute; top: 30px; left: var(--gutter); right: var(--gutter); height: 690px; pointer-events: none; }
+    .line-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .line-arc path { fill: none; stroke: var(--cream); stroke-width: 11; stroke-linecap: round; }
+    .line-wedge { position: absolute; left: 82.2%; top: 1.7%; width: 17.8%; fill: var(--cream); }
+    .stop { position: absolute; left: var(--x); top: var(--y); width: 214px; padding-top: 30px; font-size: 17px; line-height: 1.5; color: var(--on-ink); }
+    .stop::before {
+      content: ''; position: absolute; left: -13px; top: -13px; width: 26px; height: 26px;
+      border-radius: 50%; background: var(--ink); border: 7px solid var(--cream);
     }
-    .factsheet-head {
-      font-family: var(--mono);
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted);
-      padding: 14px 24px;
-      border-bottom: 1px solid var(--line);
-      display: flex; justify-content: space-between;
-    }
-    .factsheet-head span:last-child { color: var(--gold); }
-    .fact-row {
-      display: flex; justify-content: space-between; align-items: baseline;
-      gap: 20px; padding: 15px 24px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .fact-row:last-child { border-bottom: none; }
-    .fact-key {
-      font-size: 11.5px; font-weight: 500;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--faint); flex-shrink: 0;
-    }
-    .fact-val { font-family: var(--mono); font-size: 14px; color: var(--ink); text-align: right; }
-    .fact-val.strong { font-size: 17px; font-weight: 500; color: var(--navy); }
+    .stop b { display: block; font: 600 22px/1.3 var(--display); color: var(--cream); margin-bottom: 4px; }
+    .stop-start::before, .stop-end::before { content: none; }
+    .stop-start { width: min(300px, 25.5%); }
+    .stop-end { width: auto; padding: 0; }
 
-    /* ── Stats band ─────────────────────────────────────── */
-    .stats { border-top: 1px solid var(--ink); }
-    .stats-inner { display: grid; grid-template-columns: repeat(6, 1fr); }
-    .stat {
-      padding: 26px 20px 28px;
-      border-right: 1px solid var(--hairline);
-    }
-    .stat:last-child { border-right: none; }
-    .stat-num {
-      font-family: var(--mono);
-      font-size: clamp(20px, 2vw, 26px); font-weight: 500;
-      color: var(--ink); line-height: 1.2; margin-bottom: 4px;
-    }
-    .stat-label {
-      font-size: 11px; font-weight: 500;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--faint);
-    }
+    /* ── About and company record ───────────────────────── */
+    .about-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(48px, 8vw, 120px); align-items: start; }
+    .lede { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.55; margin: 34px 0 20px; }
+    .prose { color: var(--soft); max-width: 36em; }
 
-    /* ── About ──────────────────────────────────────────── */
-    .about-grid {
-      display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-      gap: clamp(40px, 6vw, 96px); align-items: start;
+    .record > div {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: baseline;
+      padding-block: 17px; border-bottom: 1px solid var(--rule);
     }
-    .about p.lede {
-      font-family: var(--serif);
-      font-size: clamp(19px, 2vw, 23px);
-      line-height: 1.6; color: var(--ink);
-      margin-bottom: 24px;
-    }
-    .about p { font-size: 15.5px; line-height: 1.8; color: var(--muted); max-width: 34em; }
+    .record > div:first-child { padding-top: 0; }
+    .record > div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .record dt { line-height: 1.4; }
+    .record dt span { display: block; font-size: 16px; color: var(--soft); }
+    .record dd { font: 600 22px/1.35 var(--display); color: var(--ink); }
 
-    /* Strategy equation */
-    .equation {
-      border: 1px solid var(--line);
-      padding: clamp(28px, 3.4vw, 44px);
-      background: var(--paper);
-    }
-    .equation-label {
-      font-family: var(--mono);
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 26px;
-    }
-    .equation-terms { display: flex; flex-direction: column; gap: 0; }
-    .eq-term {
-      display: flex; align-items: baseline; gap: 18px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .eq-term:last-of-type { border-bottom: 1px solid var(--ink); }
-    .eq-op {
-      font-family: var(--serif); font-style: italic;
-      font-size: 20px; color: var(--gold);
-      width: 20px; flex-shrink: 0; text-align: center;
-    }
-    .eq-name {
-      font-family: var(--serif);
-      font-size: clamp(21px, 2.2vw, 26px); font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-    .eq-desc { font-size: 13px; color: var(--faint); margin-left: auto; text-align: right; max-width: 15em; }
-    .eq-result {
-      display: flex; align-items: baseline; gap: 18px;
-      padding: 18px 0 2px;
-    }
-    .eq-result .eq-name { color: var(--navy); }
+    /* ── Shared split: what it is | the detail ──────────── */
+    .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: first baseline; }
+    .split-head { position: sticky; top: calc(var(--bar) + 32px); }
+    .split-head p:not(.title-th) { margin-top: 22px; color: var(--soft); }
 
-    /* ── What we do ─────────────────────────────────────── */
-    .wwd-intro { font-size: 15.5px; line-height: 1.8; color: var(--muted); max-width: 38em; margin-bottom: 56px; }
-    .wwd-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .wwd-item {
-      padding: 0 clamp(20px, 2.6vw, 40px);
-      border-left: 1px solid var(--line);
-    }
-    .wwd-item:first-child { padding-left: 0; border-left: none; }
-    .wwd-item:last-child { padding-right: 0; }
-    .wwd-th {
-      font-size: 13.5px; color: var(--navy); font-weight: 500;
-      margin-bottom: 10px;
-    }
-    .wwd-item h3 {
-      font-family: var(--serif);
-      font-size: 21px; font-weight: 500;
-      letter-spacing: -0.01em; margin-bottom: 14px; line-height: 1.25;
-    }
-    .wwd-item p { font-size: 14px; line-height: 1.8; color: var(--muted); }
+    .ways li + li { margin-top: 52px; }
+    .ways h3 { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); }
+    .ways h3 + p { font-size: 18px; color: var(--soft); margin: 2px 0 12px; }
 
-    /* ── Vision & Mission ───────────────────────────────── */
-    .vision { background: var(--paper-2); }
-    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); margin-top: 44px; }
-    .vm-block { border-top: 2px solid var(--navy); padding-top: 24px; }
-    .vm-block h3 {
-      font-family: var(--mono);
-      font-size: 12px; font-weight: 500;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--navy); margin-bottom: 18px;
+    /* ── Portfolio ──────────────────────────────────────── */
+    .portfolio { background: var(--paper); }
+    .portfolio-head { max-width: 40em; margin-bottom: clamp(48px, 6vw, 84px); }
+    .portfolio-head p:not(.title-th) { margin-top: 22px; color: var(--soft); }
+    .industry { scroll-margin-top: 32px; }
+    .industry + .industry { margin-top: clamp(52px, 6vw, 84px); }
+    .industry h3 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.2; letter-spacing: -0.015em; color: var(--ink); }
+    .industry .split-head p { margin-top: 4px; color: var(--soft); font-size: 18px; }
+    .industry .split-head p + p { margin-top: 12px; }
+    .companies li {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 32px; align-items: baseline;
+      padding-block: 17px; border-bottom: 1px solid var(--rule);
     }
-    .vm-block p.th {
-      font-size: 18px; font-weight: 500; line-height: 1.75;
-      color: var(--ink); margin-bottom: 14px;
-    }
-    .vm-block p.en {
-      font-family: var(--serif); font-style: italic;
-      font-size: 15.5px; line-height: 1.7; color: var(--muted);
-    }
+    .companies li:first-child { padding-top: 6px; }
+    .companies li:last-child { border-bottom: 0; }
+    .companies b { font-weight: 600; font-size: 20px; line-height: 1.4; }
+    .companies span { color: var(--soft); line-height: 1.5; }
 
-    /* ── Group structure ────────────────────────────────── */
-    .structure-wrap { overflow-x: auto; margin: 48px 0 0; }
-    .structure {
-      min-width: 760px;
-      display: grid;
-      grid-template-columns: 220px 64px 1fr;
-      align-items: stretch;
-    }
-    .structure-root {
-      align-self: center;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      padding: 22px 24px;
-    }
-    .structure-root .name {
-      font-family: var(--serif);
-      font-size: 18px; font-weight: 600; line-height: 1.3;
-      margin-bottom: 6px;
-    }
-    .structure-root .sub { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    .structure-lines { position: relative; }
-    .structure-lines svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .structure-branches { display: flex; flex-direction: column; }
-    .branch {
-      display: flex; align-items: center; gap: 16px;
-      padding: 17px 0 17px 4px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .branch:last-child { border-bottom: none; }
-    .branch-count {
-      font-family: var(--mono); font-size: 13px; font-weight: 500;
-      color: var(--navy);
-      border: 1px solid var(--line);
-      padding: 3px 9px; flex-shrink: 0;
-      background: var(--paper);
-    }
-    .branch-name { font-size: 15px; font-weight: 600; }
-    .branch-th { font-size: 13px; color: var(--faint); }
-    .branch-focus { font-size: 12.5px; color: var(--faint); margin-left: auto; text-align: right; }
+    /* ── Vision and mission ─────────────────────────────── */
+    .direction { background: var(--wash); }
+    .direction-in { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 104px); }
+    .direction h2 { font-size: 22px; line-height: 1.4; color: var(--ink); }
+    .direction h2 span { font-weight: 500; margin-left: 4px; }
+    .direction .say-th { font: 500 clamp(24px, 2.35vw, 32px)/1.62 var(--display); color: var(--ink); margin: 18px 0 20px; text-wrap: pretty; }
+    .direction .say-en { max-width: 32em; }
 
-    /* ── Holdings register ──────────────────────────────── */
-    .register-wrap { overflow-x: auto; margin-top: 56px; border-top: 1px solid var(--ink); }
-    table.register { width: 100%; border-collapse: collapse; min-width: 640px; }
-    .register caption {
-      caption-side: top; text-align: left;
-      font-family: var(--mono);
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--muted); padding: 14px 0 12px;
-    }
-    .register th, .register td {
-      text-align: left; vertical-align: baseline;
-      padding: 13px 24px 13px 0;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .register thead th {
-      font-size: 11px; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--faint);
-      border-bottom: 1px solid var(--line);
-    }
-    .register .group-row th {
-      padding-top: 30px;
-      font-family: var(--serif);
-      font-size: 17px; font-weight: 600; letter-spacing: 0;
-      text-transform: none; color: var(--ink);
-      border-bottom: 1px solid var(--line);
-    }
-    .register .group-row .th-name { font-family: var(--sans); font-size: 13px; font-weight: 400; color: var(--faint); margin-left: 12px; }
-    .register .group-row .count { font-family: var(--mono); font-size: 12px; color: var(--navy); float: right; }
-    .register td.co { font-size: 14.5px; font-weight: 600; white-space: nowrap; }
-    .register td.focus { font-size: 14px; color: var(--muted); width: 55%; }
-    .register tbody tr:hover td { background: rgba(30,58,138,0.035); }
+    /* ── Governance ─────────────────────────────────────── */
+    .standards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); margin-top: clamp(40px, 5vw, 68px); }
+    .standards h3 { font-size: clamp(23px, 2vw, 28px); line-height: 1.25; color: var(--ink); letter-spacing: -0.01em; }
+    .standards h3 + p { font-size: 18px; color: var(--soft); margin: 4px 0 12px; }
 
-    /* ── Standards ──────────────────────────────────────── */
-    .std-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border: 1px solid var(--line); }
-    .std-cell {
-      padding: clamp(24px, 3vw, 40px);
-      border-right: 1px solid var(--line);
-    }
-    .std-cell:last-child { border-right: none; }
-    .std-cell .std-code {
-      font-family: var(--mono);
-      font-size: 12px; letter-spacing: 0.12em;
-      color: var(--gold); margin-bottom: 14px;
-    }
-    .std-cell h3 {
-      font-family: var(--serif);
-      font-size: 20px; font-weight: 500; margin-bottom: 8px;
-    }
-    .std-cell p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
-    .std-cell small { display: block; font-size: 12.5px; color: var(--faint); margin-top: 6px; }
-
-    /* ── Contact band ───────────────────────────────────── */
-    .contact-band { background: var(--navy-deep); color: var(--white); }
-    .contact-band .eyebrow { color: rgba(255,255,255,0.7); }
-    .contact-band .eyebrow::before { background: var(--gold); }
-    .contact-band .eyebrow .th { color: rgba(255,255,255,0.4); }
-    .contact-grid {
-      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-      gap: clamp(40px, 6vw, 96px); align-items: end;
-    }
-    .contact-band h2 {
-      font-family: var(--serif);
-      font-size: clamp(30px, 3.6vw, 46px);
-      font-weight: 500; line-height: 1.15; letter-spacing: -0.01em;
-      margin-bottom: 18px;
-    }
-    .contact-band p { font-size: 15.5px; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 32em; }
-    .btn-light {
-      display: inline-block;
-      background: var(--paper); color: var(--ink);
-      font-size: 14.5px; font-weight: 600;
-      padding: 15px 32px; border-radius: 2px;
-      transition: background var(--tr);
-    }
-    .btn-light:hover { background: var(--white); }
-    .contact-mail {
-      display: block; margin-top: 20px;
-      font-family: var(--mono); font-size: 14px;
-      color: rgba(255,255,255,0.7);
-      border-bottom: 1px solid rgba(255,255,255,0.3);
-      width: fit-content; padding-bottom: 2px;
-      transition: color var(--tr), border-color var(--tr);
-    }
-    .contact-mail:hover { color: var(--white); border-color: var(--white); }
+    /* ── Contact ────────────────────────────────────────── */
+    .contact { background: var(--ink); color: var(--cream); }
+    .contact-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(36px, 7vw, 104px); align-items: start; }
+    .contact .title { color: var(--cream); }
+    .contact .title-th, .reach p { color: var(--on-ink); }
+    .reach { padding-top: 8px; }
+    .address { display: block; margin-top: 28px; font: 600 clamp(20px, 2.1vw, 27px)/1.4 var(--display); overflow-wrap: anywhere; }
+    .contact .actions { margin-top: 20px; }
 
     /* ── Footer ─────────────────────────────────────────── */
-    footer {
-      background: var(--paper);
-      padding: 64px 0 40px;
-      border-top: 1px solid var(--line);
-    }
-    .footer-top {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 2.5fr) minmax(0, 2.5fr) minmax(0, 3fr);
-      gap: 40px;
-      padding-bottom: 48px; margin-bottom: 28px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .footer-brand img { height: 56px; width: auto; mix-blend-mode: multiply; margin-bottom: 16px; }
-    .footer-brand-name {
-      font-family: var(--serif);
-      font-size: 16px; font-weight: 600; line-height: 1.35; margin-bottom: 2px;
-    }
-    .footer-brand-th { font-size: 13px; color: var(--faint); margin-bottom: 18px; }
-    .footer-brand address {
-      font-style: normal; font-size: 13px;
-      color: var(--muted); line-height: 1.8;
-    }
-    .footer-brand address .th { color: var(--faint); }
-    .footer-col h4 {
-      font-family: var(--mono);
-      font-size: 11px; font-weight: 500;
-      letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--faint); margin-bottom: 18px;
-    }
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 10px; }
-    .footer-col a { font-size: 14px; color: var(--muted); transition: color var(--tr); }
-    .footer-col a:hover { color: var(--ink); }
-    .legal-row { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-    .legal-row .k { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
-    .legal-row .v { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .footer-bottom p { font-size: 12px; color: var(--faint); }
+    .foot { padding-block: 64px 40px; font-size: 17px; }
+    .foot-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2.4fr); gap: 48px; }
+    .foot h2 { font-size: 18px; line-height: 1.4; color: var(--ink); }
+    .foot .legal-th { margin-bottom: 18px; }
+    .foot address { font-style: normal; color: var(--soft); }
+    .foot address + address { margin-top: 10px; }
+    .foot li a { display: inline-block; padding-block: 5px; text-decoration: none; }
+    .foot li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .foot ul { margin-top: 8px; }
+    .foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; margin-top: 52px; color: var(--soft); font-size: 16px; }
 
-    /* ── Responsive ─────────────────────────────────────── */
-    @media (max-width: 1020px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .factsheet { max-width: 560px; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .stats-inner { grid-template-columns: repeat(3, 1fr); }
-      .stat:nth-child(3) { border-right: none; }
-      .stat:nth-child(-n+3) { border-bottom: 1px solid var(--hairline); }
-      .wwd-grid { grid-template-columns: 1fr; gap: 0; }
-      .wwd-item { border-left: none; border-top: 1px solid var(--line); padding: 28px 0; }
-      .wwd-item:first-child { border-top: none; padding-top: 0; }
-      .wwd-item:last-child { padding-bottom: 0; }
-      .footer-top { grid-template-columns: 1fr 1fr; }
+    /* ── Short laptop screens: keep the whole picture in the first view ── */
+    @media (min-width: 961px) and (max-height: 800px) {
+      .hero-in { min-height: 744px; padding-top: 44px; }
+      .hero h1 { font-size: clamp(40px, 4.8vw, 68px); }
+      .hero-sub { margin-top: 20px; }
+      .actions { margin-top: 26px; }
+      .line { top: 24px; height: 590px; }
+      .line-wedge { width: 15%; left: 82.6%; }
     }
-    @media (max-width: 680px) {
-      .nav-links { display: none; }
-      .hero { padding-top: 132px; }
-      .vm-grid { grid-template-columns: 1fr; }
-      .std-grid { grid-template-columns: 1fr; }
-      .std-cell { border-right: none; border-bottom: 1px solid var(--line); }
-      .std-cell:last-child { border-bottom: none; }
-      .stats-inner { grid-template-columns: 1fr 1fr; }
-      .stat:nth-child(odd) { border-right: 1px solid var(--hairline); }
-      .stat:nth-child(even) { border-right: none; }
-      .stat:nth-child(-n+4) { border-bottom: 1px solid var(--hairline); }
-      .footer-top { grid-template-columns: 1fr; }
-      .register td.co { white-space: normal; }
+
+    /* ── Menu button: before the links would start to wrap ── */
+    @media (max-width: 1140px) {
+      :root { --bar: 76px; }
+      .brand img { width: 128px; }
+
+      /* the menu becomes a panel under the header; without JS it stays a visible row of links */
+      .js .menu-btn { display: inline-flex; min-height: 46px; padding: 6px 22px; background: none; color: var(--ink); border-color: var(--ink); }
+      .js .menu {
+        display: none; position: fixed; inset: var(--bar) 0 0; z-index: 50;
+        flex-direction: column; align-items: flex-start; gap: 6px;
+        padding: 28px var(--gutter) 40px; background: var(--cream); overflow-y: auto;
+      }
+      .js .menu.open { display: flex; }
+      .js .menu a:not(.btn) { font: 600 30px/1.3 var(--display); color: var(--ink); padding-block: 12px; }
+      .js .menu .btn { min-height: 54px; padding-inline: 30px; margin-top: 22px; }
+      html:not(.js) .bar { position: static; }
+      html:not(.js) .bar-in { flex-wrap: wrap; height: auto; padding-block: 14px; }
+      html:not(.js) .menu { flex-wrap: wrap; gap: 4px 22px; }
+    }
+
+    /* ── Tablet ─────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero-in { min-height: 0; padding-block: 52px 132px; }
+      .hero h1 { font-size: clamp(38px, 7.6vw, 72px); }
+      .line { position: relative; top: auto; left: auto; right: auto; height: 430px; margin-top: 8px; }
+      .stop { width: 176px; font-size: 16px; }
+      .stop b { font-size: 19px; }
+      .stop-end { width: auto; }
+
+      .about-in, .contact-in { grid-template-columns: minmax(0, 1fr); }
+      .split { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .split-head { position: static; }
+      .industry.split { gap: 22px; }
+      .foot-in { grid-template-columns: 1fr 1fr; }
+      .foot-in > :first-child { grid-column: 1 / -1; }
+    }
+
+    /* ── Phone ──────────────────────────────────────────── */
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      .brand { gap: 12px; }
+      .brand img { width: 104px; }
+      .brand-name { font-size: 15px; max-width: 7.4em; }
+      .brand-name span { display: none; }
+
+      .hero-in { padding-block: 40px 76px; }
+      .hero-sub { font-size: 18px; margin-top: 20px; }
+      .actions { gap: 12px; margin-top: 28px; }
+
+      /* same picture, names only: the descriptions are spelled out in "How we create value" */
+      .line { height: 300px; margin-top: 20px; }
+      .line-arc path { stroke-width: 7; }
+      .line-wedge { top: 9%; }
+      .stop { width: max-content; padding-top: 14px; }
+      .stop::before { left: -9px; top: -9px; width: 18px; height: 18px; border-width: 5px; }
+      .stop b { font-size: clamp(14px, 4.3vw, 18px); }
+      .stop span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .stop-start { width: max-content; top: 66%; padding-top: 0; }
+      .stop-end { left: auto; right: 22%; top: 19%; padding: 0; }
+
+      .record > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; padding-block: 14px; }
+      .record dd { font-size: 18px; }
+
+      .ways li + li { margin-top: 40px; }
+      .industry .split-head p + p { margin-top: 2px; }
+      .companies li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 12px; }
+      .contact-in { gap: 20px; }
+      .direction-in, .standards { grid-template-columns: minmax(0, 1fr); }
+      .foot { padding-block: 52px 32px; }
+      .foot-in { gap: 36px 20px; }
+      .foot-end { margin-top: 40px; }
+    }
+    @media (max-width: 350px) {
+      .brand-name { display: none; }
+      .record > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    }
+
+    /* ── Print: browsers drop the blue, so the cream text needs ink ── */
+    @media print {
+      .bar { position: static; }
+      body { font-size: 10.5pt; line-height: 1.5; }
+      .menu, .menu-btn, .actions, .line, .skip, .foot nav { display: none !important; }
+      .hero, .contact, .contact .title, .hero-sub, .reach p, .contact .title-th { color: var(--text); }
+      .hero-in { min-height: 0; padding-block: 24px; }
+      .hero h1 { font-size: 26pt; }
+      .title { font-size: 20pt; }
+      .title-th, .record dt span, .ways h3 + p, .standards h3 + p, .industry .split-head p { font-size: 10pt; }
+      .record dd, .companies b, .lede, .hero-sub { font-size: 12pt; }
+      .direction .say-th { font-size: 14pt; margin-block: 8px; }
+      .section { padding-block: 18px; }
+      .industry + .industry, .ways li + li { margin-top: 20px; }
+      .companies li, .record > div { padding-block: 5px; }
+      .split-head { position: static; }
+      .split { grid-template-columns: 1fr 2fr; gap: 24px; }
+      .companies li, .direction-in { grid-template-columns: 1fr 1fr; }
+      .standards { grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
+      .portfolio-head { margin-bottom: 16px; }
+      .foot { padding-block: 16px 0; font-size: 10pt; }
+      .foot-end { margin-top: 12px; font-size: 9pt; }
+      .industry, .record, .ways li, .standards li, .direction-in > div { break-inside: avoid; }
+      h2, h3, .title-th { break-after: avoid; }
+    }
+
+    /* ── One entrance, on load: the line is drawn ───────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .line-arc { animation: draw 1.5s cubic-bezier(.5, .05, .3, 1) .1s both; }
+      .stop { animation: arrive .45s ease-out both; animation-delay: var(--t); }
+      .line-wedge { animation: land .45s cubic-bezier(.2, .8, .3, 1) 1.08s both; }
+    }
+    @keyframes draw { from { clip-path: inset(-5% 102% -5% -2%); } to { clip-path: inset(-5% -2% -5% -2%); } }
+    @keyframes arrive { from { opacity: 0; } }
+    @keyframes land { from { opacity: 0; transform: translate(14px, -18px); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ── Navigation ─────────────────────────────────────── -->
-  <nav id="navbar" aria-label="Main">
-    <div class="nav-inner">
-      <a href="#top" class="nav-logo"><img src="Logo BI.png" alt="BI Asset Management" /></a>
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#approach">What We Do</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
-          <li><a href="#governance">Governance</a></li>
-        </ul>
-        <a href="#contact" class="btn-nav">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ── Hero ───────────────────────────────────────────── -->
-  <header class="hero" id="top">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <p class="hero-kicker">Investment Holding Company · <b>Bangkok, Thailand</b> · Est. 2016</p>
-          <h1>Empowering innovation through <em>strategic</em> investment.</h1>
-          <p class="hero-sub">
-            BI Asset Management Co., Ltd. is a Thai investment holding company focused on strategic investment, SME turnaround, and AI-driven business transformation.
-          </p>
-          <p class="hero-th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</p>
-          <div class="hero-actions">
-            <a href="#portfolio" class="btn-primary">View Portfolio</a>
-            <a href="#about" class="link-quiet">About the company</a>
-          </div>
-        </div>
-        <aside class="factsheet" aria-label="Company fact sheet">
-          <div class="factsheet-head"><span>Fact Sheet</span><span>2026</span></div>
-          <div class="fact-row">
-            <span class="fact-key">Registered Capital</span>
-            <span class="fact-val strong">฿320,000,000</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Founded</span>
-            <span class="fact-val">2 February 2016</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Portfolio</span>
-            <span class="fact-val">20+ companies · 5 industries</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Group Employees</span>
-            <span class="fact-val">250+</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Registration No.</span>
-            <span class="fact-val">0105559019479</span>
-          </div>
-        </aside>
-      </div>
-    </div>
-
-    <!-- Stats band -->
-    <div class="stats">
-      <div class="container" style="padding-left:0; padding-right:0; max-width:100%;">
-        <div class="stats-inner container">
-          <div class="stat"><div class="stat-num">2016</div><div class="stat-label">Founded</div></div>
-          <div class="stat"><div class="stat-num">฿320M</div><div class="stat-label">Registered Capital</div></div>
-          <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Portfolio Companies</div></div>
-          <div class="stat"><div class="stat-num">250+</div><div class="stat-label">Employees</div></div>
-          <div class="stat"><div class="stat-num">5</div><div class="stat-label">Industries</div></div>
-          <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Years Active</div></div>
-        </div>
-      </div>
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="#top" aria-label="BI Asset Management, back to top">
+        <img src="logo-mark.png" width="508" height="169" alt="" />
+        <span class="brand-name">BI Asset Management <span lang="th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</span></span>
+      </a>
+      <button class="menu-btn btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#approach">What we do</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#governance">Governance</a>
+        <a class="btn btn-ink" href="#contact">Contact us</a>
+      </nav>
     </div>
   </header>
 
-  <!-- ── About ──────────────────────────────────────────── -->
-  <section class="section about reveal" id="about">
-    <div class="container">
-      <p class="eyebrow">About <span class="th">เกี่ยวกับเรา</span></p>
-      <div class="about-grid">
+  <main id="main">
+
+    <section class="hero" id="top">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1>Empowering innovation through strategic investment.</h1>
+          <p class="hero-sub">BI Asset Management Co., Ltd. is a Thai investment holding company focused on strategic investment, SME turnaround, and AI-driven business transformation.</p>
+          <div class="actions">
+            <a class="btn btn-cream" href="#portfolio">View portfolio</a>
+            <a class="btn btn-line" href="#contact">Contact us</a>
+          </div>
+        </div>
+
+        <div class="line">
+          <svg class="line-arc" viewBox="0 0 1240 690" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 558A732.7 732.7 0 0 0 1034 175" vector-effect="non-scaling-stroke" />
+          </svg>
+          <svg class="line-wedge" viewBox="0 0 117 61" aria-hidden="true"><path d="M14 0H117L0 61Z" /></svg>
+          <ol role="list" aria-label="Our operating model">
+            <li class="stop stop-start" style="--x:0%; --y:93.3%; --t:0.31s"><b>Underperforming SME</b> <span>Strong fundamentals, stalled growth</span></li>
+            <li class="stop" style="--x:28.2%; --y:93.3%; --t:0.54s"><b>Capital</b> <span>Strategic funding and financial structuring</span></li>
+            <li class="stop" style="--x:54%; --y:82.7%; --t:0.69s"><b>Operations</b> <span>Hands-on management and restructuring</span></li>
+            <li class="stop" style="--x:71%; --y:60.5%; --t:0.81s"><b>Technology</b> <span>AI, automation, ERP and data systems</span></li>
+            <li class="stop stop-end" style="--x:85.4%; --y:22.6%; --t:1.18s"><b>Scalable enterprise</b></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-in">
         <div>
-          <h2 class="section-title">A holding company that builds, not just holds.</h2>
-          <p class="lede">
-            We identify underperforming businesses with strong fundamentals and transform them into scalable, data-driven enterprises.
-          </p>
-          <p>
-            BI Asset Management specialises in strategic investment and new venture creation. Rather than passive ownership, we take an operator's seat — restructuring finances, rebuilding processes, and embedding technology across every company in the group.
-          </p>
+          <h2 class="title">A holding company that builds, not just holds.</h2>
+          <p class="title-th" lang="th">เกี่ยวกับเรา</p>
+          <p class="lede">We identify underperforming businesses with strong fundamentals and transform them into scalable, <span class="nb">data-driven</span> enterprises.</p>
+          <p class="prose">BI Asset Management specialises in strategic investment and new venture creation. Rather than passive ownership, we take an operator's seat: restructuring finances, rebuilding processes, and embedding technology across every company in the group.</p>
         </div>
-        <div class="equation" aria-label="Investment strategy">
-          <p class="equation-label">Our Operating Model</p>
-          <div class="equation-terms">
-            <div class="eq-term">
-              <span class="eq-op" aria-hidden="true">&nbsp;</span>
-              <span class="eq-name">Capital</span>
-              <span class="eq-desc">Strategic funding &amp; financial structuring</span>
-            </div>
-            <div class="eq-term">
-              <span class="eq-op" aria-hidden="true">+</span>
-              <span class="eq-name">Operations</span>
-              <span class="eq-desc">Hands-on management &amp; restructuring</span>
-            </div>
-            <div class="eq-term">
-              <span class="eq-op" aria-hidden="true">+</span>
-              <span class="eq-name">Technology</span>
-              <span class="eq-desc">AI, automation, ERP &amp; data systems</span>
-            </div>
+        <dl class="record">
+          <div><dt>Registered capital <span lang="th">ทุนจดทะเบียน</span></dt><dd>฿320,000,000</dd></div>
+          <div><dt>Founded <span lang="th">วันที่ก่อตั้ง</span></dt><dd>2 February 2016</dd></div>
+          <div><dt>Registration no. <span lang="th">เลขทะเบียนนิติบุคคล</span></dt><dd>0105559019479</dd></div>
+          <div><dt>Portfolio <span lang="th">พอร์ตธุรกิจ</span></dt><dd>20+ companies <span class="nb">in 5 industries</span></dd></div>
+          <div><dt>Group employees <span lang="th">พนักงานในกลุ่ม</span></dt><dd>250+</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-joined" id="approach">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2 class="title">How we create value</h2>
+          <p class="title-th" lang="th">สิ่งที่เราทำ</p>
+          <p>We don't just invest, we operate. Each engagement combines investment capital with hands-on management and a standing technology team, applied in three ways.</p>
+        </div>
+        <ul class="ways" role="list">
+          <li>
+            <h3>SME turnaround</h3>
+            <p lang="th">การพลิกฟื้นธุรกิจ</p>
+            <p>We acquire struggling small and medium-sized businesses with strong fundamentals, then restore profitability through strategic restructuring, financial optimisation, and operational improvement.</p>
+          </li>
+          <li>
+            <h3>AI and digital transformation</h3>
+            <p lang="th">การทรานส์ฟอร์มด้วย AI</p>
+            <p>We embed AI, ERP systems, automation, and data analytics into portfolio companies, replacing manual processes with intelligent, scalable systems that compound into real competitive advantage.</p>
+          </li>
+          <li>
+            <h3>Multi-industry management</h3>
+            <p lang="th">การบริหารธุรกิจหลายอุตสาหกรรม</p>
+            <p>We actively manage a diversified group of 20+ companies across five industries, sharing best practices, talent, and infrastructure to create synergies across the entire portfolio.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio">
+      <div class="wrap">
+        <div class="portfolio-head">
+          <h2 class="title">Portfolio companies</h2>
+          <p class="title-th" lang="th">พอร์ตธุรกิจ</p>
+          <p>20+ companies across five industries, actively managed under one group.</p>
+        </div>
+
+        <div class="industry split" id="technology">
+          <div class="split-head">
+            <h3>Technology</h3>
+            <p lang="th">เทคโนโลยี</p>
+            <p>Software, AI, ERP and IoT</p>
           </div>
-          <div class="eq-result">
-            <span class="eq-op" aria-hidden="true">=</span>
-            <span class="eq-name">Scalable enterprise</span>
+          <ul class="companies" role="list">
+            <li><b>Soft Asset Co.,&nbsp;Ltd.</b> <span>Software development</span></li>
+            <li><b>Machine Logic Co.,&nbsp;Ltd.</b> <span>Real estate trading system</span></li>
+            <li><b>Brainiacs Group Co.,&nbsp;Ltd.</b> <span>Stock market investment software</span></li>
+            <li><b>Tech Business Co.,&nbsp;Ltd.</b> <span>ERP system (NexFlow) and software</span></li>
+            <li><b>Tekar Co.,&nbsp;Ltd.</b> <span>Farming IoT and smart farming AI</span></li>
+            <li><b>Marketing Wealth Co.,&nbsp;Ltd.</b> <span>Martech solutions</span></li>
+            <li><b>AI AI AI Co.,&nbsp;Ltd.</b> <span>RPA and AI systems development</span></li>
+          </ul>
+        </div>
+
+        <div class="industry split" id="retail-service">
+          <div class="split-head">
+            <h3>Retail and service</h3>
+            <p lang="th">ค้าปลีกและบริการ</p>
+            <p>Trading, repair and processing</p>
           </div>
+          <ul class="companies" role="list">
+            <li><b>Pitichaan Co.,&nbsp;Ltd.</b> <span>Agricultural processing factory and marketing consultancy</span></li>
+            <li><b>Kumakuma Co.,&nbsp;Ltd.</b> <span>Mobile device retail and repair</span></li>
+            <li><b>Eve Technology Co.,&nbsp;Ltd.</b> <span>Electronics trading</span></li>
+            <li><b>Xcite Hitec Company Limited</b> <span>Electronics repair and sales</span></li>
+          </ul>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ── What we do ─────────────────────────────────────── -->
-  <section class="section reveal" id="approach">
-    <div class="container">
-      <p class="eyebrow">What We Do <span class="th">สิ่งที่เราทำ</span></p>
-      <h2 class="section-title">How we create value</h2>
-      <p class="wwd-intro">
-        We don't just invest — we operate. Each engagement combines investment capital with hands-on management and a standing technology team, applied in three ways.
-      </p>
-      <div class="wwd-grid">
-        <div class="wwd-item">
-          <p class="wwd-th">การพลิกฟื้นธุรกิจ</p>
-          <h3>SME Turnaround</h3>
-          <p>We acquire struggling small and medium-sized businesses with strong fundamentals, then restore profitability through strategic restructuring, financial optimisation, and operational improvement.</p>
-        </div>
-        <div class="wwd-item">
-          <p class="wwd-th">การทรานส์ฟอร์มด้วย AI</p>
-          <h3>AI &amp; Digital Transformation</h3>
-          <p>We embed AI, ERP systems, automation, and data analytics into portfolio companies — replacing manual processes with intelligent, scalable systems that compound into real competitive advantage.</p>
-        </div>
-        <div class="wwd-item">
-          <p class="wwd-th">การบริหารธุรกิจหลายอุตสาหกรรม</p>
-          <h3>Multi-Industry Management</h3>
-          <p>We actively manage a diversified group of 20+ companies across five industries, sharing best practices, talent, and infrastructure to create synergies across the entire portfolio.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Vision & Mission ───────────────────────────────── -->
-  <section class="section vision reveal">
-    <div class="container">
-      <p class="eyebrow">Direction <span class="th">วิสัยทัศน์และพันธกิจ</span></p>
-      <div class="vm-grid">
-        <div class="vm-block">
-          <h3>Vision</h3>
-          <p class="th">สร้างธุรกิจที่เติบโตได้จริง ด้วยการผสาน &ldquo;เงินทุน&ndash;เทคโนโลยี&ndash;การบริหารปฏิบัติการ&rdquo; อย่างเป็นระบบ</p>
-          <p class="en">To build scalable, high-performing companies by integrating capital, technology, and operational excellence.</p>
-        </div>
-        <div class="vm-block">
-          <h3>Mission</h3>
-          <p class="th">ยกระดับและพลิกฟื้น SME ให้แข็งแรง ขยายได้ และขับเคลื่อนด้วยข้อมูลและเทคโนโลยี</p>
-          <p class="en">To turn underperforming SMEs into strong, data-driven, scalable businesses through investment, restructuring, digital transformation, and technology.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Portfolio ──────────────────────────────────────── -->
-  <section class="section reveal" id="portfolio">
-    <div class="container">
-      <p class="eyebrow">Portfolio <span class="th">พอร์ตธุรกิจ</span></p>
-      <h2 class="section-title">Group structure &amp; holdings</h2>
-      <p class="wwd-intro">20+ companies across five industries, actively managed under one group.</p>
-
-      <!-- Group structure schematic -->
-      <div class="structure-wrap" role="img" aria-label="Group structure: BI Asset Management holds companies in Technology, Retail and Service, Hospitality, Agriculture, and Bio-Tech.">
-        <div class="structure">
-          <div class="structure-root">
-            <div class="name">BI Asset Management Co.,&nbsp;Ltd.</div>
-            <div class="sub">Holding Company</div>
+        <div class="industry split" id="hospitality">
+          <div class="split-head">
+            <h3>Hospitality</h3>
+            <p lang="th">โรงแรมและที่พัก</p>
+            <p>Residences and real estate services</p>
           </div>
-          <div class="structure-lines" aria-hidden="true">
-            <svg viewBox="0 0 64 100" preserveAspectRatio="none">
-              <path d="M0 50 H24" stroke="#14202F" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
-              <path d="M24 10 V90" stroke="#14202F" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
-              <path d="M24 10 H64 M24 30 H64 M24 50 H64 M24 70 H64 M24 90 H64" stroke="#14202F" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" opacity="0.45"/>
-            </svg>
+          <ul class="companies" role="list">
+            <li><b>M3 &amp; M4 Resident Co.,&nbsp;Ltd.</b> <span>Residential services</span></li>
+            <li><b>Anomatel Company Limited</b> <span>Hospitality services</span></li>
+            <li><b>Mission 2 Co.,&nbsp;Ltd.</b> <span>Real estate service network</span></li>
+          </ul>
+        </div>
+
+        <div class="industry split" id="agriculture">
+          <div class="split-head">
+            <h3>Agriculture</h3>
+            <p lang="th">การเกษตร</p>
+            <p>Smart farming</p>
           </div>
-          <div class="structure-branches">
-            <div class="branch">
-              <span class="branch-count">7</span>
-              <span class="branch-name">Technology</span>
-              <span class="branch-th">เทคโนโลยี</span>
-              <span class="branch-focus">Software · AI · ERP · IoT</span>
-            </div>
-            <div class="branch">
-              <span class="branch-count">4</span>
-              <span class="branch-name">Retail &amp; Service</span>
-              <span class="branch-th">ค้าปลีกและบริการ</span>
-              <span class="branch-focus">Trading · Repair · Processing</span>
-            </div>
-            <div class="branch">
-              <span class="branch-count">3</span>
-              <span class="branch-name">Hospitality</span>
-              <span class="branch-th">โรงแรมและที่พัก</span>
-              <span class="branch-focus">Residences · Real estate services</span>
-            </div>
-            <div class="branch">
-              <span class="branch-count">2</span>
-              <span class="branch-name">Agriculture</span>
-              <span class="branch-th">การเกษตร</span>
-              <span class="branch-focus">Smart farming</span>
-            </div>
-            <div class="branch">
-              <span class="branch-count">1</span>
-              <span class="branch-name">Bio-Tech</span>
-              <span class="branch-th">เทคโนโลยีชีวภาพ</span>
-              <span class="branch-focus">Health &amp; longevity</span>
-            </div>
+          <ul class="companies" role="list">
+            <li><b>Mae Jard Farms Co.,&nbsp;Ltd.</b> <span>Modern smart farm</span></li>
+            <li><b>Mae Jard Farms Nakornprathom Co.,&nbsp;Ltd.</b> <span>Agricultural farm</span></li>
+          </ul>
+        </div>
+
+        <div class="industry split" id="bio-tech">
+          <div class="split-head">
+            <h3>Bio-tech</h3>
+            <p lang="th">เทคโนโลยีชีวภาพ</p>
+            <p>Health and longevity</p>
           </div>
+          <ul class="companies" role="list">
+            <li><b>Longevity Groups Co.,&nbsp;Ltd.</b> <span>Anti-aging health products</span></li>
+          </ul>
         </div>
       </div>
+    </section>
 
-      <!-- Holdings register -->
-      <div class="register-wrap">
-        <table class="register">
-          <caption>Register of Holdings</caption>
-          <thead>
-            <tr><th scope="col">Company</th><th scope="col">Business Focus</th></tr>
-          </thead>
-          <tbody>
-            <tr class="group-row"><th scope="colgroup" colspan="2">Technology <span class="th-name">เทคโนโลยี</span><span class="count">7 companies</span></th></tr>
-            <tr><td class="co">Soft Asset Co., Ltd.</td><td class="focus">Software development</td></tr>
-            <tr><td class="co">Machine Logic Co., Ltd.</td><td class="focus">Real estate trading system</td></tr>
-            <tr><td class="co">Brainiacs Group Co., Ltd.</td><td class="focus">Stock market investment software</td></tr>
-            <tr><td class="co">Tech Business Co., Ltd.</td><td class="focus">ERP system (NexFlow) &amp; software</td></tr>
-            <tr><td class="co">Tekar Co., Ltd.</td><td class="focus">Farming IoT &amp; smart farming AI</td></tr>
-            <tr><td class="co">Marketing Wealth Co., Ltd.</td><td class="focus">Martech solutions</td></tr>
-            <tr><td class="co">AI AI AI Co., Ltd.</td><td class="focus">RPA &amp; AI systems development</td></tr>
-
-            <tr class="group-row"><th scope="colgroup" colspan="2">Retail &amp; Service <span class="th-name">ค้าปลีกและบริการ</span><span class="count">4 companies</span></th></tr>
-            <tr><td class="co">Pitichaan Co., Ltd.</td><td class="focus">Agricultural processing factory &amp; marketing consultancy</td></tr>
-            <tr><td class="co">Kumakuma Co., Ltd.</td><td class="focus">Mobile device retail &amp; repair</td></tr>
-            <tr><td class="co">Eve Technology Co., Ltd.</td><td class="focus">Electronics trading</td></tr>
-            <tr><td class="co">Xcite Hitec Company Limited</td><td class="focus">Electronics repair &amp; sales</td></tr>
-
-            <tr class="group-row"><th scope="colgroup" colspan="2">Hospitality <span class="th-name">โรงแรมและที่พัก</span><span class="count">3 companies</span></th></tr>
-            <tr><td class="co">M3 &amp; M4 Resident Co., Ltd.</td><td class="focus">Residential services</td></tr>
-            <tr><td class="co">Anomatel Company Limited</td><td class="focus">Hospitality services</td></tr>
-            <tr><td class="co">Mission 2 Co., Ltd.</td><td class="focus">Real estate service network</td></tr>
-
-            <tr class="group-row"><th scope="colgroup" colspan="2">Agriculture <span class="th-name">การเกษตร</span><span class="count">2 companies</span></th></tr>
-            <tr><td class="co">Mae Jard Farms Co., Ltd.</td><td class="focus">Modern smart farm</td></tr>
-            <tr><td class="co">Mae Jard Farms Nakornprathom Co., Ltd.</td><td class="focus">Agricultural farm</td></tr>
-
-            <tr class="group-row"><th scope="colgroup" colspan="2">Bio-Tech <span class="th-name">เทคโนโลยีชีวภาพ</span><span class="count">1 company</span></th></tr>
-            <tr><td class="co">Longevity Groups Co., Ltd.</td><td class="focus">Anti-aging health products</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Standards ──────────────────────────────────────── -->
-  <section class="section reveal" id="governance">
-    <div class="container">
-      <p class="eyebrow">Governance <span class="th">มาตรฐานและธรรมาภิบาล</span></p>
-      <h2 class="section-title">Standards we operate by</h2>
-      <div class="std-grid">
-        <div class="std-cell">
-          <p class="std-code">Reporting</p>
-          <h3>TFRS</h3>
-          <p>Thai Financial Reporting Standards across all group companies.</p>
-          <small>มาตรฐานการรายงานทางการเงิน</small>
-        </div>
-        <div class="std-cell">
-          <p class="std-code">Quality</p>
-          <h3>ISO 9001:2015</h3>
-          <p>Certified quality management system.</p>
-          <small>ระบบบริหารคุณภาพ</small>
-        </div>
-        <div class="std-cell">
-          <p class="std-code">Process</p>
-          <h3>SOP &amp; Compliance</h3>
-          <p>Standard operating procedures and compliance controls group-wide.</p>
-          <small>ระบบปฏิบัติการมาตรฐาน</small>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Contact band ───────────────────────────────────── -->
-  <section class="section contact-band reveal" id="contact">
-    <div class="container">
-      <p class="eyebrow">Contact <span class="th">ติดต่อเรา</span></p>
-      <div class="contact-grid">
+    <section class="section direction" id="direction">
+      <div class="wrap direction-in">
         <div>
-          <h2>Own a business with strong fundamentals but stalled growth?</h2>
-          <p>We partner with founders and owners across Thailand — as investors, operators, and technology partners. Write to us and our team will respond within two business days.</p>
+          <h2>Vision <span lang="th">วิสัยทัศน์</span></h2>
+          <p class="say-th" lang="th">สร้างธุรกิจที่เติบโตได้จริง <span class="nb">ด้วยการผสาน</span> <span class="nb">&ldquo;เงินทุน&ndash;เทคโนโลยี&ndash;</span><span class="nb">การบริหารปฏิบัติการ&rdquo;</span> <span class="nb">อย่างเป็นระบบ</span></p>
+          <p class="say-en">To build scalable, high-performing companies by integrating capital, technology, and operational excellence.</p>
         </div>
         <div>
-          <a href="mailto:Admin@biassetgroup.com" class="btn-light">Email Us</a>
-          <a href="mailto:Admin@biassetgroup.com" class="contact-mail">Admin@biassetgroup.com</a>
+          <h2>Mission <span lang="th">พันธกิจ</span></h2>
+          <p class="say-th" lang="th"><span class="nb">ยกระดับและพลิกฟื้น SME</span> <span class="nb">ให้แข็งแรง</span> <span class="nb">ขยายได้</span> <span class="nb">และขับเคลื่อน</span><span class="nb">ด้วยข้อมูล</span><span class="nb">และเทคโนโลยี</span></p>
+          <p class="say-en">To turn underperforming SMEs into strong, data-driven, scalable businesses through investment, restructuring, digital transformation, and technology.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Footer ─────────────────────────────────────────── -->
-  <footer>
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="Logo BI.png" alt="" />
-          <div class="footer-brand-name">BI Asset Management Company Limited</div>
-          <div class="footer-brand-th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</div>
-          <address>
-            The Pride Village Pattanakarn<br/>
-            477/1 Soi Pattanakarn 30, Pattanakarn Road<br/>
-            Suan Luang, Bangkok 10250<br/>
-            <span class="th">477/1 หมู่บ้าน เดอะไพร์ด พัฒนาการ ซอยพัฒนาการ 30<br/>ถนนพัฒนาการ แขวงสวนหลวง เขตสวนหลวง กรุงเทพฯ 10250</span>
-          </address>
+    <section class="section" id="governance">
+      <div class="wrap">
+        <h2 class="title">Standards we operate by</h2>
+        <p class="title-th" lang="th">มาตรฐานและธรรมาภิบาล</p>
+        <ul class="standards" role="list">
+          <li>
+            <h3>TFRS</h3>
+            <p lang="th"><span class="nb">มาตรฐานการรายงาน</span><span class="nb">ทางการเงิน</span></p>
+            <p>Thai Financial Reporting Standards across all group companies.</p>
+          </li>
+          <li>
+            <h3>ISO 9001:2015</h3>
+            <p lang="th">ระบบบริหารคุณภาพ</p>
+            <p>Certified quality management system.</p>
+          </li>
+          <li>
+            <h3>SOP and compliance</h3>
+            <p lang="th">ระบบปฏิบัติการมาตรฐาน</p>
+            <p>Standard operating procedures and compliance controls group-wide.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-in">
+        <div>
+          <h2 class="title">Own a business with strong fundamentals but stalled growth?</h2>
+          <p class="title-th" lang="th">ติดต่อเรา</p>
         </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
+        <div class="reach">
+          <p>We partner with founders and owners across Thailand as investors, operators, and technology partners. Write to us and our team will respond within two business days.</p>
+          <span class="address" id="email">Admin@biassetgroup.com</span>
+          <div class="actions">
+            <a class="btn btn-cream" href="mailto:Admin@biassetgroup.com">Email us</a>
+            <button class="btn btn-line" id="copy" type="button" hidden>Copy address</button>
+          </div>
+          <span class="sr-only" id="copy-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-in">
+        <div>
+          <h2>BI Asset Management Company Limited</h2>
+          <p class="legal-th" lang="th">บริษัท บีไอ แอสเซ็ท แมเนจเมนท์ จำกัด</p>
+          <address>The Pride Village Pattanakarn, 477/1 Soi Pattanakarn 30, Pattanakarn Road, Suan Luang, Bangkok 10250</address>
+          <address lang="th">477/1 หมู่บ้าน เดอะไพร์ด พัฒนาการ <span class="nb">ซอยพัฒนาการ 30</span> <span class="nb">ถนนพัฒนาการ</span> <span class="nb">แขวงสวนหลวง</span> <span class="nb">เขตสวนหลวง</span> <span class="nb">กรุงเทพฯ 10250</span></address>
+        </div>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul role="list">
             <li><a href="#about">About</a></li>
-            <li><a href="#approach">What We Do</a></li>
+            <li><a href="#approach">What we do</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#governance">Governance</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact">Contact us</a></li>
           </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Industries</h4>
-          <ul>
-            <li><a href="#portfolio">Technology</a></li>
-            <li><a href="#portfolio">Retail &amp; Service</a></li>
-            <li><a href="#portfolio">Hospitality</a></li>
-            <li><a href="#portfolio">Agriculture</a></li>
-            <li><a href="#portfolio">Bio-Tech</a></li>
+        </nav>
+        <nav aria-label="Industries">
+          <h2>Industries</h2>
+          <ul role="list">
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#retail-service">Retail and service</a></li>
+            <li><a href="#hospitality">Hospitality</a></li>
+            <li><a href="#agriculture">Agriculture</a></li>
+            <li><a href="#bio-tech">Bio-tech</a></li>
           </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <div class="legal-row"><span class="k">Registration No.</span><span class="v">0105559019479</span></div>
-          <div class="legal-row"><span class="k">Tax ID</span><span class="v">0105559019479</span></div>
-          <div class="legal-row"><span class="k">Registered Capital</span><span class="v">฿320,000,000</span></div>
-          <div class="legal-row"><span class="k">Email</span><span class="v"><a href="mailto:Admin@biassetgroup.com">Admin@biassetgroup.com</a></span></div>
-        </div>
+        </nav>
       </div>
-      <div class="footer-bottom">
+      <div class="foot-end">
         <p>© 2026 BI Asset Management Co., Ltd. All rights reserved.</p>
-        <p>Founded 2 February 2016 · Bangkok, Thailand</p>
+        <p>Registration no. and tax ID 0105559019479</p>
       </div>
     </div>
   </footer>
 
   <script>
-    // Nav border on scroll
-    const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 24);
-    }, { passive: true });
+    (() => {
+      const $ = id => document.getElementById(id);
 
-    // Scroll reveal
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            observer.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-    }
+      // Phone and tablet menu
+      const menu = $('menu');
+      const menuBtn = document.querySelector('.menu-btn');
+      const behind = [document.querySelector('main'), document.querySelector('footer')];
+      const setMenu = open => {
+        menu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', open);
+        menuBtn.textContent = open ? 'Close' : 'Menu';
+        document.body.style.overflow = open ? 'hidden' : '';
+        behind.forEach(el => { el.inert = open; });
+      };
+      menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+      });
+      matchMedia('(min-width: 1141px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+      // Underline the section being read
+      const links = new Map([...menu.querySelectorAll('a:not(.btn)')].map(a => [a.hash.slice(1), a]));
+      const seen = new IntersectionObserver(entries => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          links.forEach(a => a.removeAttribute('aria-current'));
+          links.get(target.id)?.setAttribute('aria-current', 'true');
+        }
+      }, { rootMargin: '-35% 0px -60%' });
+      document.querySelectorAll('main > section').forEach(s => seen.observe(s));
+
+      // Copy the email address, for visitors whose browser has no mail app
+      const copy = $('copy');
+      copy.hidden = false;
+      let reset;
+      copy.addEventListener('click', async () => {
+        let done = 'Copied';
+        try {
+          await navigator.clipboard.writeText($('email').textContent);
+        } catch {
+          getSelection().selectAllChildren($('email'));   // blocked: select it so it can be copied by hand
+          done = 'Address selected';
+        }
+        copy.textContent = $('copy-status').textContent = done;
+        clearTimeout(reset);
+        reset = setTimeout(() => { copy.textContent = 'Copy address'; $('copy-status').textContent = ''; }, 2400);
+      });
+    })();
   </script>
 </body>
 </html>
